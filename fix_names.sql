@@ -1,0 +1,23 @@
+UPDATE products SET name = 'Розовая нежность в коробке' WHERE id = 8;
+UPDATE products SET name = 'Розовое созвездие' WHERE id = 12;
+UPDATE products SET name = 'Романтический вечер' WHERE id = 15;
+UPDATE products SET name = 'Цветочный микс в коробке' WHERE id = 6;
+UPDATE products SET name = 'Белые Лилии' WHERE id = 18;
+UPDATE products SET name = 'Букет Любимой' WHERE id = 4;
+UPDATE products SET name = 'Букет Контраст' WHERE id = 2;
+UPDATE products SET name = 'Хризантемы газетный стиль' WHERE id = 7;
+UPDATE products SET name = 'Алый шелк' WHERE id = 10;
+UPDATE products SET name = 'Шик и блеск' WHERE id = 11;
+UPDATE products SET name = 'Классика с гипсофилой' WHERE id = 3;
+UPDATE products SET name = 'Корзина Гербер' WHERE id = 16;
+UPDATE products SET name = 'Корзина Эйфория' WHERE id = 1;
+UPDATE products SET name = 'Кустовое изобилие' WHERE id = 9;
+UPDATE products SET name = 'Сердце Признание' WHERE id = 17;
+UPDATE products SET name = 'Солнечный день' WHERE id = 5;
+
+UPDATE category SET name = 'Композиции из мыльных роз' WHERE id = 5;
+UPDATE category SET name = 'Корзины с фруктами и цветами' WHERE id = 6;
+UPDATE category SET name = 'Мишки из роз' WHERE id = 7;
+UPDATE category SET name = 'Сладкие подарки' WHERE id = 8;
+UPDATE category SET name = 'Шарики гелиевые' WHERE id = 9;
+UPDATE category SET name = 'Подарки' WHERE id = 10;

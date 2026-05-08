@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowerShop — Админ панель</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#c75b5b;--rose-dark:#a83e3e;--rose-light:#fdf0f0;--rose-mid:#f0c8c8;
+  --bark:#2d1b13;--bark2:#5a3a2a;--bark3:#8b7355;
+  --cream:#faf7f2;--cream2:#f5f0eb;--cream3:#ede8e0;
+  --white:#fff;--border:rgba(0,0,0,0.07);
+  --sidebar-w:240px;--font:'Geologica',sans-serif;
+}
+body{font-family:var(--font);background:var(--cream);color:var(--bark);display:flex;min-height:100vh;font-size:14px}
+
+/* LOGIN SCREEN */
+.login-screen{position:fixed;inset:0;background:var(--bark);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-screen.hidden{display:none}
+.login-box{background:#fff;border-radius:20px;padding:40px;width:360px}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo-text{font-size:26px;font-weight:800;color:var(--bark)}
+.login-logo-text span{color:var(--rose)}
+.login-logo-sub{font-size:12px;color:var(--bark3);margin-top:4px}
+.login-error{background:#ffebee;color:#c62828;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+.login-error.show{display:block}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--bark);position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:200}
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sidebar-logo .logo-text{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.sidebar-logo .logo-text span{color:var(--rose-mid)}
+.sidebar-logo .logo-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.nav-section-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:8px 8px 6px;margin-top:12px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:rgba(255,255,255,0.6);font-weight:500;font-size:13.5px;transition:all .2s;margin-bottom:2px}
+.nav-item i{width:18px;text-align:center;font-size:14px}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff}
+.nav-item.active{background:var(--rose);color:#fff;box-shadow:0 4px 14px rgba(199,91,91,0.4)}
+.nav-item .nbadge{margin-left:auto;background:rgba(255,255,255,0.15);font-size:11px;padding:2px 7px;border-radius:20px}
+.nav-item.active .nbadge{background:rgba(255,255,255,0.25)}
+.sidebar-bottom{padding:14px 12px;border-top:1px solid rgba(255,255,255,0.08)}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:8px}
+.sidebar-avatar{width:34px;height:34px;border-radius:10px;background:var(--rose);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.sidebar-user-name{color:#fff;font-size:13px;font-weight:600}
+.sidebar-user-role{color:rgba(255,255,255,0.4);font-size:11px}
+.sidebar-logout{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:16px;padding:4px}
+.sidebar-logout:hover{color:#fff}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.page-title{font-size:17px;font-weight:700;color:var(--bark);letter-spacing:-0.3px}
+.breadcrumb{font-size:12px;color:var(--bark3)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--bark2);cursor:pointer;transition:all .2s}
+.tbtn:hover{background:var(--cream2)}
+.tbtn.primary{background:var(--rose);border-color:var(--rose);color:#fff}
+.tbtn.primary:hover{background:var(--rose-dark)}
+.tbtn:disabled{opacity:.5;cursor:not-allowed}
+.content{flex:1;padding:24px 28px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--white);border-radius:14px;padding:20px 22px;border:1px solid var(--border)}
+.stat-label{font-size:12px;color:var(--bark3);font-weight:500;margin-bottom:8px}
+.stat-val{font-size:26px;font-weight:800;color:var(--bark);letter-spacing:-1px}
+.stat-sub{font-size:12px;color:var(--bark3);margin-top:6px}
+.stat-icon{float:right;width:38px;height:38px;background:var(--rose-light);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:16px}
+.stat-card.rose-card{background:var(--rose)}
+.stat-card.rose-card .stat-label,.stat-card.rose-card .stat-val,.stat-card.rose-card .stat-sub{color:#fff}
+.stat-card.rose-card .stat-icon{background:rgba(255,255,255,0.2);color:#fff}
+
+/* PANEL */
+.panel{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:14px;font-weight:700;color:var(--bark)}
+.panel-body{padding:20px}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{font-size:11px;font-weight:600;color:var(--bark3);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);background:var(--cream);white-space:nowrap}
+.data-table td{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,0.04);vertical-align:middle;font-size:13.5px}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--cream)}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--cream2);display:flex;align-items:center;justify-content:center;color:var(--bark3);font-size:18px;border:1px solid var(--border);flex-shrink:0;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.prod-info{display:flex;align-items:center;gap:12px}
+.prod-name{font-weight:600;color:var(--bark)}
+.prod-cat{font-size:12px;color:var(--bark3);margin-top:2px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600}
+.bg{background:#e8f5e9;color:#2e7d32}
+.ba{background:#fff8e1;color:#f57f17}
+.br{background:#ffebee;color:#c62828}
+.bb{background:#e3f2fd;color:#1565c0}
+.bp{background:var(--rose-light);color:var(--rose-dark)}
+
+/* FORMS */
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--bark2);margin-bottom:5px}
+.fi,.fs,.ft{width:100%;padding:9px 14px;border:1.5px solid var(--cream3);border-radius:9px;font-family:var(--font);font-size:13.5px;color:var(--bark);background:var(--white);transition:border .2s;outline:none}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--rose)}
+.ft{resize:vertical;min-height:75px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--cream3);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--cream)}
+.upload-zone:hover{border-color:var(--rose);background:var(--rose-light)}
+.upload-zone i{font-size:28px;color:var(--bark3);margin-bottom:8px}
+.upload-zone p{font-size:13px;color:var(--bark3)}
+.upload-zone small{font-size:11px;color:var(--bark3);opacity:.7}
+.upload-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upi{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.upi img{width:100%;height:100%;object-fit:cover}
+.upi .rm{position:absolute;top:3px;right:3px;width:18px;height:18px;background:rgba(0,0,0,0.55);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:#fff;border:none}
+
+/* SEARCH */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--cream2);border:1.5px solid var(--cream3);border-radius:9px;padding:7px 12px}
+.search-box:focus-within{border-color:var(--rose);background:#fff}
+.search-box i{color:var(--bark3);font-size:13px}
+.search-box input{border:none;background:transparent;font-family:var(--font);font-size:13.5px;color:var(--bark);outline:none;width:200px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--white);border-radius:18px;padding:28px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative}
+.modal-box.lg{width:660px}
+.modal-title{font-size:17px;font-weight:800;color:var(--bark);margin-bottom:18px}
+.mclose{position:absolute;top:18px;right:20px;width:30px;height:30px;background:var(--cream2);border:none;border-radius:8px;cursor:pointer;font-size:16px;color:var(--bark3);display:flex;align-items:center;justify-content:center}
+.mclose:hover{background:var(--cream3)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* FILTERS */
+.filters-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.pagi{padding:12px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--bark3)}
+
+/* ACTION BTNS */
+.abtn{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--bark3);display:inline-flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;margin-left:3px}
+.abtn:hover{background:var(--cream2);color:var(--bark)}
+.abtn.ae:hover{background:#e3f2fd;color:#1565c0;border-color:#bbdefb}
+.abtn.ad:hover{background:#ffebee;color:#c62828;border-color:#ffcdd2}
+
+/* AVATAR */
+.ava{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+
+/* NOTIF */
+.notif{position:fixed;top:20px;right:20px;background:var(--bark);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:500;z-index:9000;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.notif.show{display:flex;animation:slideIn .3s ease}
+.notif i{font-size:15px}
+.notif.err i{color:#f48fb1}
+.notif.ok i{color:#a5d6a7}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* LOADING */
+.loading{display:flex;align-items:center;justify-content:center;padding:40px;color:var(--bark3);gap:10px}
+.loading i{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty-state{text-align:center;padding:48px 20px;color:var(--bark3)}
+.empty-state i{font-size:42px;margin-bottom:14px;opacity:.35}
+.empty-state h3{font-size:15px;font-weight:600;color:var(--bark2)}
+
+/* RECENT */
+.rec-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.rec-item:last-child{border-bottom:none}
+.rec-icon{width:36px;height:36px;border-radius:10px;background:var(--rose-light);display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:13px;flex-shrink:0}
+.rec-info{flex:1;min-width:0}
+.rec-name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-meta{font-size:11px;color:var(--bark3);margin-top:2px}
+.rec-price{font-weight:700;color:var(--rose);font-size:13px;white-space:nowrap}
+
+/* ORDER ITEMS in form */
+.oi-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.oi-row .fs{flex:2}
+.oi-row .fi{flex:1}
+.order-total-box{background:var(--cream);border-radius:10px;padding:14px 16px;margin-top:8px;display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.order-total-box span:last-child{color:var(--rose)}
+
+/* Two col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* Mini chart */
+.mini-chart{display:flex;align-items:flex-end;gap:3px;height:56px}
+.mbar{flex:1;background:var(--rose-light);border-radius:3px 3px 0 0;cursor:pointer;transition:background .2s;min-height:4px}
+.mbar:hover{background:var(--rose)}
+.mbar-labels{display:flex;gap:3px;margin-top:4px}
+.mbar-label{flex:1;font-size:9px;color:var(--bark3);text-align:center}
+</style>
+</head>
+<body>
+
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-text">Flower<span>Shop</span></div>
+      <div class="login-logo-sub">Панель администратора</div>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <div class="fg">
+      <label class="fl">Логин</label>
+      <input class="fi" id="loginInput" type="text" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="fg">
+      <label class="fl">Пароль</label>
+      <input class="fi" id="passInput" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="tbtn primary" style="width:100%;justify-content:center;padding:11px" id="loginBtn" onclick="doLogin()">
+      <i class="fas fa-sign-in-alt"></i> Войти
+    </button>
+  </div>
+</div>
+
+
+<aside class="sidebar" id="sidebar" style="display:none">
+  <div class="sidebar-logo">
+    <div class="logo-text">Flower<span>Shop</span></div>
+    <div class="logo-sub">Панель управления</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Главное</div>
+    <div class="nav-item active" onclick="showPage('dashboard')"><i class="fas fa-chart-pie"></i> Дашборд</div>
+    <div class="nav-section-label">Каталог</div>
+    <div class="nav-item" onclick="showPage('products')"><i class="fas fa-spa"></i> Товары <span class="nbadge" id="nb-products">—</span></div>
+    <div class="nav-item" onclick="showPage('categories')"><i class="fas fa-tags"></i> Категории</div>
+    <div class="nav-item" onclick="showPage('flowers')"><i class="fas fa-seedling"></i> Цветы</div>
+    <div class="nav-section-label">Продажи</div>
+    <div class="nav-item" onclick="showPage('orders')"><i class="fas fa-box"></i> Заказы <span class="nbadge" id="nb-orders">—</span></div>
+    <div class="nav-item" onclick="showPage('clients')"><i class="fas fa-users"></i> Клиенты</div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">А</div>
+      <div>
+        <div class="sidebar-user-name">Администратор</div>
+        <div class="sidebar-user-role">Онлайн</div>
+      </div>
+      <button class="sidebar-logout" onclick="doLogout()" title="Выйти"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </div>
+</aside>
+
+
+<div class="main" id="mainArea" style="display:none">
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="topbar-title">Дашборд</div>
+      <div class="breadcrumb" id="topbar-bc">FlowerShop / Главная</div>
+    </div>
+    <div class="topbar-right">
+      <button class="tbtn primary" onclick="showPage('products');openAddProduct()"><i class="fas fa-plus"></i> Добавить товар</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card rose-card"><div class="stat-icon"><i class="fas fa-spa"></i></div><div class="stat-label">Товаров</div><div class="stat-val" id="ds-products">—</div><div class="stat-sub">в каталоге</div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-label">Заказов</div><div class="stat-val" id="ds-orders">—</div><div class="stat-sub">всего</div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-label">Клиентов</div><div class="stat-val" id="ds-clients">—</div><div class="stat-sub">зарегистрировано</div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-ruble-sign"></i></div><div class="stat-label">Выручка</div><div class="stat-val" id="ds-revenue">—</div><div class="stat-sub">общая сумма</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title"><i class="fas fa-clock" style="color:var(--rose);margin-right:6px"></i>Последние заказы</div><button class="tbtn" style="font-size:12px;padding:5px 12px" onclick="showPage('orders')">Все</button></div>
+          <div class="panel-body" id="ds-recent-orders"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title"><i class="fas fa-fire" style="color:var(--rose);margin-right:6px"></i>Топ товаров</div></div>
+          <div class="panel-body" id="ds-top-products"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title"><i class="fas fa-chart-bar" style="color:var(--rose);margin-right:6px"></i>Продажи по дням (демо)</div></div>
+        <div class="panel-body">
+          <div class="mini-chart" id="ds-chart"></div>
+          <div class="mbar-labels" id="ds-chart-labels"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-products">
+      <div class="filters-row">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Поиск товара..." id="p-search" oninput="renderProducts()"></div>
+        <select class="fs" style="width:auto" id="p-cat-filter" onchange="renderProducts()"><option value="">Все категории</option></select>
+        <select class="fs" style="width:auto" id="p-sort" onchange="renderProducts()">
+          <option value="name_asc">По названию</option>
+          <option value="price_asc">Цена ↑</option>
+          <option value="price_desc">Цена ↓</option>
+          <option value="newest">Новые</option>
+        </select>
+        <button class="tbtn primary" onclick="openAddProduct()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Товары <span id="p-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
+        <table class="data-table"><thead><tr><th>#</th><th>Товар</th><th>Категория</th><th>Цена</th><th>Статус</th><th style="width:90px">Действия</th></tr></thead>
+        <tbody id="p-tbody"><tr><td colspan="6"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></td></tr></tbody></table>
+        <div class="pagi" id="p-pagi"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-categories">
+      <div class="filters-row"><button class="tbtn primary" onclick="openAddCategory()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить категорию</button></div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Категории</div></div>
+        <table class="data-table"><thead><tr><th>#</th><th>Название</th><th>Цветов</th><th>Товаров</th><th style="width:90px">Действия</th></tr></thead>
+        <tbody id="c-tbody"><tr><td colspan="5"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+      </div>
+    </div>
+
+    <div class="page" id="page-flowers">
+      <div class="filters-row">
+        <select class="fs" style="width:auto" id="fl-cat-filter" onchange="renderFlowers()"><option value="">Все категории</option></select>
+        <button class="tbtn primary" onclick="openAddFlower()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить цветок</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Цветы</div></div>
+        <table class="data-table"><thead><tr><th>#</th><th>Фото</th><th>Название</th><th>Категория</th><th>Описание</th><th style="width:90px">Действия</th></tr></thead>
+        <tbody id="fl-tbody"><tr><td colspan="4"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+      </div>
+    </div>
+
+    <div class="page" id="page-orders">
+      <div class="filters-row">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Поиск заказа..." id="o-search" oninput="renderOrders()"></div>
+        <select class="fs" style="width:auto" id="o-status-filter" onchange="renderOrders()"><option value="">Все статусы</option></select>
+        <button class="tbtn primary" onclick="openAddOrder()" style="margin-left:auto"><i class="fas fa-plus"></i> Новый заказ</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Заказы <span id="o-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
+        <table class="data-table"><thead><tr><th>#</th><th>Клиент</th><th>Адрес</th><th>Дата</th><th>Сумма</th><th>Статус</th><th style="width:100px">Действия</th></tr></thead>
+        <tbody id="o-tbody"><tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+        <div class="pagi" id="o-pagi"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-clients">
+      <div class="filters-row">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Поиск клиента..." id="cl-search" oninput="renderClients()"></div>
+        <button class="tbtn primary" onclick="openAddClient()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить клиента</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Клиенты <span id="cl-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
+        <table class="data-table"><thead><tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Email</th><th>Адрес</th><th>Заказов</th><th style="width:90px">Действия</th></tr></thead>
+        <tbody id="cl-tbody"><tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+        <div class="pagi" id="cl-pagi"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="notif ok" id="notif"><i class="fas fa-check-circle"></i><span id="notif-text"></span></div>
+
+<div class="modal-overlay" id="m-product">
+  <div class="modal-box lg">
+    <button class="mclose" onclick="closeModal('m-product')">&times;</button>
+    <div class="modal-title" id="m-product-title">Добавить товар</div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Название *</label><input class="fi" id="pf-name" placeholder="Букет из роз..."></div>
+      <div class="fg"><label class="fl">Цена (₽) *</label><input class="fi" id="pf-price" type="number" placeholder="3500"></div>
+    </div>
+    <div class="fg"><label class="fl">Описание</label><textarea class="ft" id="pf-desc" placeholder="Описание..."></textarea></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Категория</label><select class="fs" id="pf-category"><option value="">— Выберите —</option></select></div>
+      <div class="fg"><label class="fl">Статус</label><select class="fs" id="pf-status"><option value="active">Активен</option><option value="inactive">Снят с продажи</option></select></div>
+    </div>
+    <div class="fg">
+      <label class="fl">Фотографии</label>
+      <div class="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="ev.preventDefault();this.style.borderColor='var(--rose)'" ondrop="handleDrop(event)">
+        <i class="fas fa-cloud-arrow-up"></i>
+        <p>Нажмите или перетащите фото</p>
+        <small>JPG, PNG, WebP · до 5 МБ</small>
+      </div>
+      <input type="file" id="file-input" accept="image/*" multiple style="display:none" onchange="handleFileInput(event)">
+      <div class="upload-preview" id="upload-preview"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-product')">Отмена</button>
+      <button class="tbtn primary" id="save-product-btn" onclick="saveProduct()"><i class="fas fa-check"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-category">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('m-category')">&times;</button>
+    <div class="modal-title" id="m-cat-title">Добавить категорию</div>
+    <div class="fg"><label class="fl">Название *</label><input class="fi" id="cf-name" placeholder="Букеты из роз..."></div>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-category')">Отмена</button>
+      <button class="tbtn primary" onclick="saveCategory()"><i class="fas fa-check"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-flower">
+  <div class="modal-box lg">
+    <button class="mclose" onclick="closeModal('m-flower')">&times;</button>
+    <div class="modal-title" id="m-flower-title">Добавить цветок</div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Название *</label><input class="fi" id="ff-name" placeholder="Роза, Тюльпан..."></div>
+      <div class="fg"><label class="fl">Категория *</label><select class="fs" id="ff-category"><option value="">— Выберите —</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Описание</label><textarea class="ft" id="ff-desc" placeholder="Краткое описание цветка..."></textarea></div>
+    <div class="fg">
+      <label class="fl">Фотография</label>
+      <div class="upload-zone" id="ff-upload-zone" onclick="document.getElementById('ff-file-input').click()">
+        <i class="fas fa-cloud-arrow-up"></i>
+        <p>Нажмите или перетащите фото</p>
+        <small>JPG, PNG, WebP · до 5 МБ</small>
+      </div>
+      <input type="file" id="ff-file-input" accept="image/*" style="display:none" onchange="handleFlowerFile(event)">
+      <div id="ff-photo-preview" style="margin-top:10px"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-flower')">Отмена</button>
+      <button class="tbtn primary" id="save-flower-btn" onclick="saveFlower()"><i class="fas fa-check"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-order">
+  <div class="modal-box lg">
+    <button class="mclose" onclick="closeModal('m-order')">&times;</button>
+    <div class="modal-title" id="m-order-title">Новый заказ</div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Клиент *</label><select class="fs" id="of-client"><option value="">— Выберите —</option></select></div>
+      <div class="fg"><label class="fl">Статус</label><select class="fs" id="of-status"><option value="1">Новый</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Адрес доставки *</label><input class="fi" id="of-address" placeholder="ул. Ленина, 1"></div>
+    <div class="fg">
+      <label class="fl">Товары</label>
+      <div id="oi-list"></div>
+      <button class="tbtn" onclick="addOrderItem()" style="font-size:12px;margin-top:6px"><i class="fas fa-plus"></i> Добавить товар</button>
+    </div>
+    <div class="order-total-box"><span>Итого:</span><span id="oi-total">0 ₽</span></div>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-order')">Отмена</button>
+      <button class="tbtn primary" onclick="saveOrder()"><i class="fas fa-check"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-client">
+  <div class="modal-box">
+    <button class="mclose" onclick="closeModal('m-client')">&times;</button>
+    <div class="modal-title" id="m-client-title">Добавить клиента</div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Фамилия *</label><input class="fi" id="clf-lastname" placeholder="Иванов"></div>
+      <div class="fg"><label class="fl">Имя *</label><input class="fi" id="clf-firstname" placeholder="Иван"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Отчество</label><input class="fi" id="clf-middlename" placeholder="Иванович"></div>
+      <div class="fg"><label class="fl">Телефон *</label><input class="fi" id="clf-phone" placeholder="+7 (964) 000-00-00"></div>
+    </div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" id="clf-email" type="email" placeholder="email@mail.ru"></div>
+    <div class="fg"><label class="fl">Адрес</label><input class="fi" id="clf-address" placeholder="ул. Пушкина, д. 1"></div>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-client')">Отмена</button>
+      <button class="tbtn primary" onclick="saveClient()"><i class="fas fa-check"></i> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-view-order">
+  <div class="modal-box lg">
+    <button class="mclose" onclick="closeModal('m-view-order')">&times;</button>
+    <div class="modal-title">Заказ <span id="vo-id"></span></div>
+    <div id="vo-content"></div>
+    <div class="modal-footer"><button class="tbtn" onclick="closeModal('m-view-order')">Закрыть</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="m-confirm">
+  <div class="modal-box" style="max-width:380px">
+    <button class="mclose" onclick="closeModal('m-confirm')">&times;</button>
+    <div class="modal-title" style="font-size:16px">Подтвердите удаление</div>
+    <p style="color:var(--bark3);font-size:13px;line-height:1.6" id="confirm-text">Вы уверены?</p>
+    <div class="modal-footer">
+      <button class="tbtn" onclick="closeModal('m-confirm')">Отмена</button>
+      <button class="tbtn" style="background:#c62828;border-color:#c62828;color:#fff" id="confirm-btn">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+
+const API_BASE = '/api';
+
+function getToken() { return localStorage.getItem('adminToken'); }
+
+async function api(method, path, body = null) {
+  const opts = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + getToken()
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(API_BASE + path, opts);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.message || 'Ошибка сервера');
+  return json;
+}
+
+async function apiUpload(path, formData) {
+  const res = await fetch(API_BASE + path, {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + getToken() },
+    body: formData
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.message || 'Ошибка загрузки');
+  return json;
+}
+
+
+async function doLogin() {
+  const login = document.getElementById('loginInput').value.trim();
+  const password = document.getElementById('passInput').value;
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginError');
+  err.classList.remove('show');
+  if (!login || !password) { showLoginError('Введите логин и пароль'); return; }
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+  try {
+    const data = await api('POST', '/auth/admin-login', { login, password });
+    localStorage.setItem('adminToken', data.token);
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('sidebar').style.display = '';
+    document.getElementById('mainArea').style.display = '';
+    initApp();
+  } catch (e) {
+    showLoginError(e.message);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Войти';
+  }
+}
+
+function showLoginError(msg) {
+  const e = document.getElementById('loginError');
+  e.textContent = msg; e.classList.add('show');
+}
+
+function doLogout() {
+  localStorage.removeItem('adminToken');
+  location.reload();
+}
+
+document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// Проверить токен при загрузке
+if (getToken()) {
+  api('GET', '/health').then(() => {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('sidebar').style.display = '';
+    document.getElementById('mainArea').style.display = '';
+    initApp();
+  }).catch(() => {
+    localStorage.removeItem('adminToken');
+  });
+}
+
+
+const cache = {
+  categories: null,
+  products: null,
+  flowers: null,
+  orders: null,
+  clients: null,
+  statuses: null,
+};
+
+async function loadCategories(force = false) {
+  if (cache.categories && !force) return cache.categories;
+  const r = await api('GET', '/categories');
+  cache.categories = r.data || [];
+  return cache.categories;
+}
+async function loadStatuses(force = false) {
+  if (cache.statuses && !force) return cache.statuses;
+  const r = await api('GET', '/orders/statuses');
+  cache.statuses = r.data || [];
+  return cache.statuses;
+}
+
+
+const pageTitles = { dashboard:'Дашборд', products:'Товары', categories:'Категории', flowers:'Цветы', orders:'Заказы', clients:'Клиенты' };
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (el.getAttribute('onclick') && el.getAttribute('onclick').includes("'" + p + "'")) el.classList.add('active');
+  });
+  document.getElementById('topbar-title').textContent = pageTitles[p] || p;
+  document.getElementById('topbar-bc').textContent = 'FlowerShop / ' + (pageTitles[p] || p);
+  const loaders = { dashboard: renderDashboard, products: renderProducts, categories: renderCategories, flowers: renderFlowers, orders: renderOrders, clients: renderClients };
+  if (loaders[p]) loaders[p]();
+}
+
+
+let notifTimer;
+function notify(msg, type = 'ok') {
+  const n = document.getElementById('notif');
+  document.getElementById('notif-text').textContent = msg;
+  n.className = 'notif ' + type + ' show';
+  n.querySelector('i').className = type === 'ok' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => n.classList.remove('show'), 3000);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function fp(n) { return Number(n).toLocaleString('ru') + ' ₽'; }
+function fd(ts) {
+  const d = new Date(Number(ts) > 1e10 ? Number(ts) : Number(ts) * 1000);
+  return d.toLocaleString('ru', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+function avatarBg(name) {
+  const cols = ['#c75b5b','#5b7ec7','#5bc79a','#c79a5b','#9a5bc7','#c75b9a'];
+  return cols[(name||'?').charCodeAt(0) % cols.length];
+}
+function initials(c) { return ((c.firstname||'')[0]||(c.lastname||'')[0]||'?').toUpperCase(); }
+function statusClass(id) { return {1:'bb',2:'ba',3:'ba',4:'ba',5:'bg',6:'br'}[id] || 'bb'; }
+
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+
+async function initApp() {
+  await Promise.all([loadCategories(), loadStatuses()]);
+  renderDashboard();
+}
+
+
+async function renderDashboard() {
+  try {
+    const [pRes, oRes, clRes] = await Promise.all([
+      api('GET', '/products?limit=100'),
+      api('GET', '/orders?limit=100'),
+      api('GET', '/clients?limit=1')
+    ]);
+
+    const products = pRes.data || [];
+    const orders = oRes.data || [];
+    const clientTotal = clRes.total || 0;
+    const revenue = orders.reduce((s, o) => s + parseFloat(o.total || 0), 0);
+
+    document.getElementById('ds-products').textContent = pRes.total || products.length;
+    document.getElementById('ds-orders').textContent = oRes.total || orders.length;
+    document.getElementById('ds-clients').textContent = clientTotal;
+    document.getElementById('ds-revenue').textContent = fp(revenue);
+    document.getElementById('nb-products').textContent = pRes.total || products.length;
+    document.getElementById('nb-orders').textContent = oRes.total || orders.length;
+
+    const ro = document.getElementById('ds-recent-orders');
+    const statuses = await loadStatuses();
+    if (!orders.length) { ro.innerHTML = '<div class="empty-state"><i class="fas fa-box"></i><h3>Нет заказов</h3></div>'; }
+    else {
+      ro.innerHTML = orders.slice(0, 5).map(o => {
+        const st = statuses.find(s => s.id == o.orders_status_id) || { name: '—' };
+        return `<div class="rec-item">
+          <div class="rec-icon"><i class="fas fa-box"></i></div>
+          <div class="rec-info">
+            <div class="rec-name">Заказ #${o.id} · ${o.firstname || ''} ${o.lastname || ''}</div>
+            <div class="rec-meta">${fd(o.datetime)} · ${st.name}</div>
+          </div>
+          <div class="rec-price">${fp(o.total || 0)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    const tp = document.getElementById('ds-top-products');
+    const sorted = [...products].sort((a, b) => b.price - a.price).slice(0, 5);
+    const maxP = sorted[0] ? sorted[0].price : 1;
+    tp.innerHTML = sorted.map(p => `
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:600">${p.name}</span>
+          <span style="font-size:12px;color:var(--bark3)">${fp(p.price)}</span>
+        </div>
+        <div style="background:var(--cream2);border-radius:6px;height:5px">
+          <div style="background:var(--rose);border-radius:6px;height:5px;width:${Math.round(p.price/maxP*100)}%"></div>
+        </div>
+      </div>`).join('') || '<div class="empty-state"><i class="fas fa-spa"></i><h3>Нет товаров</h3></div>';
+
+    const days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    const vals = [14, 22, 11, 28, 35, 47, 19];
+    const mx = Math.max(...vals);
+    document.getElementById('ds-chart').innerHTML = vals.map(v =>
+      `<div class="mbar" style="height:${Math.round(v/mx*100)}%" title="${v} заказов"></div>`).join('');
+    document.getElementById('ds-chart-labels').innerHTML = days.map(d =>
+      `<div class="mbar-label">${d}</div>`).join('');
+  } catch (e) {
+    notify('Ошибка загрузки дашборда: ' + e.message, 'err');
+  }
+}
+
+
+let editProductId = null;
+let productPhotos = []; 
+
+async function renderProducts() {
+  const q = document.getElementById('p-search').value;
+  const cat = document.getElementById('p-cat-filter').value;
+  const sort = document.getElementById('p-sort').value;
+  document.getElementById('p-tbody').innerHTML = '<tr><td colspan="6"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></td></tr>';
+  try {
+    let url = '/products?limit=200';
+    if (q) url += '&search=' + encodeURIComponent(q);
+    if (cat) url += '&category_id=' + cat;
+    if (sort) url += '&sort=' + sort;
+    const r = await api('GET', url);
+    cache.products = r.data || [];
+    const total = r.total || cache.products.length;
+    document.getElementById('p-count').textContent = '(' + total + ')';
+    document.getElementById('p-pagi').textContent = total + ' товаров';
+
+    await fillCatFilter('p-cat-filter', cat);
+
+    if (!cache.products.length) {
+      document.getElementById('p-tbody').innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-spa"></i><h3>Нет товаров</h3></div></td></tr>';
+      return;
+    }
+    document.getElementById('p-tbody').innerHTML = cache.products.map((p, i) => {
+      const photo = (p.photos && p.photos[0]) ? `<img src="${p.photos[0]}">` : '<i class="fas fa-image"></i>';
+      const statusBadge = p.status === 'inactive'
+        ? '<span class="badge br"><i class="fas fa-circle" style="font-size:7px"></i> Снят</span>'
+        : '<span class="badge bg"><i class="fas fa-circle" style="font-size:7px"></i> Активен</span>';
+      return `<tr>
+        <td>${i+1}</td>
+        <td><div class="prod-info"><div class="thumb">${photo}</div><div><div class="prod-name">${p.name}</div><div class="prod-cat">${p.category_name||'—'}</div></div></div></td>
+        <td><span class="badge bp">${p.category_name||'—'}</span></td>
+        <td><strong>${fp(p.price)}</strong></td>
+        <td>${statusBadge}</td>
+        <td>
+          <button class="abtn ae" onclick="editProduct(${p.id})" title="Редактировать"><i class="fas fa-pen"></i></button>
+          <button class="abtn ad" onclick="confirmDelete('product',${p.id},'товар «${p.name.replace(/'/g,"\\'")}»')" title="Удалить"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('p-tbody').innerHTML = `<tr><td colspan="6" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+  }
+}
+
+async function fillCatFilter(selectId, currentVal) {
+  const cats = await loadCategories();
+  const sel = document.getElementById(selectId);
+  const val = currentVal !== undefined ? currentVal : sel.value;
+  sel.innerHTML = '<option value="">Все категории</option>' + cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  sel.value = val;
+}
+
+async function fillCatSelect(selectId, currentVal) {
+  const cats = await loadCategories();
+  const sel = document.getElementById(selectId);
+  sel.innerHTML = '<option value="">— Выберите —</option>' + cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  if (currentVal) sel.value = currentVal;
+}
+
+function openAddProduct() {
+  editProductId = null; productPhotos = [];
+  document.getElementById('m-product-title').textContent = 'Добавить товар';
+  ['pf-name','pf-price','pf-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pf-status').value = 'active';
+  document.getElementById('upload-preview').innerHTML = '';
+  fillCatSelect('pf-category');
+  openModal('m-product');
+}
+
+async function editProduct(id) {
+  try {
+    const r = await api('GET', '/products/' + id);
+    const p = r.data;
+    editProductId = id;
+    productPhotos = (p.photos || []).map(url => ({ type: 'existing', url }));
+    document.getElementById('m-product-title').textContent = 'Редактировать товар';
+    document.getElementById('pf-name').value = p.name;
+    document.getElementById('pf-price').value = p.price;
+    document.getElementById('pf-desc').value = p.description || '';
+    document.getElementById('pf-status').value = p.status || 'active';
+    await fillCatSelect('pf-category', p.category_id);
+    renderUploadPreview();
+    openModal('m-product');
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+async function saveProduct() {
+  const name = document.getElementById('pf-name').value.trim();
+  const price = document.getElementById('pf-price').value;
+  if (!name || !price) { notify('Заполните название и цену', 'err'); return; }
+  const btn = document.getElementById('save-product-btn');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Сохранение...';
+  try {
+    const body = {
+      name, price: Number(price),
+      description: document.getElementById('pf-desc').value,
+      category_id: Number(document.getElementById('pf-category').value) || null,
+      status: document.getElementById('pf-status').value
+    };
+    let product;
+    if (editProductId) {
+      product = await api('PUT', '/products/' + editProductId, body);
+    } else {
+      product = await api('POST', '/products', body);
+    }
+    const productId = editProductId || product.data.id;
+
+    const newPhotos = productPhotos.filter(p => p.type === 'new' && p.file);
+    if (newPhotos.length) {
+      const fd = new FormData();
+      newPhotos.forEach(p => fd.append('photos', p.file));
+      await apiUpload('/products/' + productId + '/photos', fd);
+    }
+
+    closeModal('m-product');
+    cache.products = null;
+    renderProducts();
+    notify(editProductId ? 'Товар обновлён' : 'Товар добавлен');
+    editProductId = null;
+  } catch (e) {
+    notify('Ошибка: ' + e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Сохранить';
+  }
+}
+
+function handleDrop(e) { e.preventDefault(); handleFiles(e.dataTransfer.files); }
+function handleFileInput(e) { handleFiles(e.target.files); }
+function handleFiles(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      productPhotos.push({ type: 'new', url: ev.target.result, file });
+      renderUploadPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function renderUploadPreview() {
+  document.getElementById('upload-preview').innerHTML = productPhotos.map((p, i) =>
+    `<div class="upi"><img src="${p.url}"><button class="rm" onclick="removePhoto(${i})">&times;</button></div>`
+  ).join('');
+}
+function removePhoto(i) { productPhotos.splice(i, 1); renderUploadPreview(); }
+
+
+let editCatId = null;
+
+async function renderCategories() {
+  document.getElementById('c-tbody').innerHTML = '<tr><td colspan="5"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
+  try {
+    const cats = await loadCategories(true);
+    if (!cats.length) {
+      document.getElementById('c-tbody').innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-tags"></i><h3>Нет категорий</h3></div></td></tr>';
+      return;
+    }
+    document.getElementById('c-tbody').innerHTML = cats.map((c, i) =>
+      `<tr>
+        <td>${i+1}</td>
+        <td><strong>${c.name}</strong></td>
+        <td><span class="badge bb">${c.flowers_count||0}</span></td>
+        <td><span class="badge bp">${c.products_count||0}</span></td>
+        <td>
+          <button class="abtn ae" onclick="editCategory(${c.id},'${c.name.replace(/'/g,"\\'")}')"><i class="fas fa-pen"></i></button>
+          <button class="abtn ad" onclick="confirmDelete('category',${c.id},'категорию «${c.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`
+    ).join('');
+  } catch (e) {
+    document.getElementById('c-tbody').innerHTML = `<tr><td colspan="5" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+  }
+}
+
+function openAddCategory() {
+  editCatId = null;
+  document.getElementById('m-cat-title').textContent = 'Добавить категорию';
+  document.getElementById('cf-name').value = '';
+  openModal('m-category');
+}
+function editCategory(id, name) {
+  editCatId = id;
+  document.getElementById('m-cat-title').textContent = 'Редактировать категорию';
+  document.getElementById('cf-name').value = name;
+  openModal('m-category');
+}
+async function saveCategory() {
+  const name = document.getElementById('cf-name').value.trim();
+  if (!name) { notify('Введите название', 'err'); return; }
+  try {
+    if (editCatId) { await api('PUT', '/categories/' + editCatId, { name }); }
+    else { await api('POST', '/categories', { name }); }
+    cache.categories = null;
+    closeModal('m-category');
+    renderCategories();
+    notify(editCatId ? 'Категория обновлена' : 'Категория добавлена');
+    editCatId = null;
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+
+let editFlowerId = null;
+
+async function renderFlowers() {
+  const cat = document.getElementById('fl-cat-filter').value;
+  document.getElementById('fl-tbody').innerHTML = '<tr><td colspan="4"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
+  try {
+    let url = '/flowers';
+    if (cat) url += '?category_id=' + cat;
+    const r = await api('GET', url);
+    const flowers = r.data || [];
+    await fillCatFilter('fl-cat-filter', cat);
+    if (!flowers.length) {
+      document.getElementById('fl-tbody').innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fas fa-seedling"></i><h3>Нет цветов</h3></div></td></tr>';
+      return;
+    }
+    document.getElementById('fl-tbody').innerHTML = flowers.map((f, i) =>
+      `<tr>
+        <td>${i+1}</td>
+        <td><strong>${f.name}</strong></td>
+        <td><span class="badge bp">${f.category_name||'—'}</span></td>
+        <td>
+          <button class="abtn ae" onclick="editFlower(${f.id},'${f.name.replace(/'/g,"\\'")}',${f.category_id})"><i class="fas fa-pen"></i></button>
+          <button class="abtn ad" onclick="confirmDelete('flower',${f.id},'цветок «${f.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`
+    ).join('');
+  } catch (e) {
+    document.getElementById('fl-tbody').innerHTML = `<tr><td colspan="4" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+  }
+}
+
+async function openAddFlower() {
+  editFlowerId = null;
+  document.getElementById('m-flower-title').textContent = 'Добавить цветок';
+  document.getElementById('ff-name').value = '';
+  await fillCatSelect('ff-category');
+  openModal('m-flower');
+}
+async function editFlower(id, name, catId) {
+  editFlowerId = id;
+  document.getElementById('m-flower-title').textContent = 'Редактировать цветок';
+  document.getElementById('ff-name').value = name;
+  await fillCatSelect('ff-category', catId);
+  openModal('m-flower');
+}
+async function saveFlower() {
+  const name = document.getElementById('ff-name').value.trim();
+  const category_id = Number(document.getElementById('ff-category').value);
+  if (!name || !category_id) { notify('Заполните все поля', 'err'); return; }
+  try {
+    if (editFlowerId) { await api('PUT', '/flowers/' + editFlowerId, { name, category_id }); }
+    else { await api('POST', '/flowers', { name, category_id }); }
+    closeModal('m-flower');
+    renderFlowers();
+    renderCategories();
+    notify(editFlowerId ? 'Цветок обновлён' : 'Цветок добавлен');
+    editFlowerId = null;
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+
+let editOrderId = null;
+let orderItems = [];
+
+async function renderOrders() {
+  const q = document.getElementById('o-search').value;
+  const st = document.getElementById('o-status-filter').value;
+  document.getElementById('o-tbody').innerHTML = '<tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
+  try {
+    const statuses = await loadStatuses();
+    // Fill status filter
+    const sf = document.getElementById('o-status-filter');
+    const curSt = st || sf.value;
+    sf.innerHTML = '<option value="">Все статусы</option>' + statuses.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    sf.value = curSt;
+
+    let url = '/orders?limit=200';
+    if (q) url += '&search=' + encodeURIComponent(q);
+    if (st) url += '&status_id=' + st;
+    const r = await api('GET', url);
+    const orders = r.data || [];
+    document.getElementById('o-count').textContent = '(' + (r.total || orders.length) + ')';
+    document.getElementById('o-pagi').textContent = (r.total || orders.length) + ' заказов';
+
+    if (!orders.length) {
+      document.getElementById('o-tbody').innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-box"></i><h3>Нет заказов</h3></div></td></tr>';
+      return;
+    }
+    document.getElementById('o-tbody').innerHTML = orders.map(o => {
+      const status = statuses.find(s => s.id == o.orders_status_id) || { name: '—' };
+      const sc = statusClass(o.orders_status_id);
+      return `<tr>
+        <td><strong>#${o.id}</strong></td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <div class="ava" style="background:${avatarBg(o.firstname||'?')};color:#fff;width:28px;height:28px;font-size:10px">${(o.firstname||'?')[0].toUpperCase()}</div>
+          ${o.firstname||''} ${o.lastname||''}
+        </div></td>
+        <td style="max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.address}</td>
+        <td style="white-space:nowrap">${fd(o.datetime)}</td>
+        <td><strong>${fp(o.total||0)}</strong></td>
+        <td><span class="badge ${sc}">${status.name}</span></td>
+        <td>
+          <button class="abtn" onclick="viewOrder(${o.id})" title="Просмотр"><i class="fas fa-eye"></i></button>
+          <button class="abtn ae" onclick="editOrder(${o.id})" title="Редактировать"><i class="fas fa-pen"></i></button>
+          <button class="abtn ad" onclick="confirmDelete('order',${o.id},'заказ #${o.id}')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('o-tbody').innerHTML = `<tr><td colspan="7" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+  }
+}
+
+async function openAddOrder() {
+  editOrderId = null; orderItems = [];
+  document.getElementById('m-order-title').textContent = 'Новый заказ';
+  document.getElementById('of-address').value = '';
+  const clr = await api('GET', '/clients?limit=500');
+  document.getElementById('of-client').innerHTML = '<option value="">— Выберите клиента —</option>' +
+    (clr.data||[]).map(c => `<option value="${c.id}">${c.firstname} ${c.lastname} (${c.phone})</option>`).join('');
+  const statuses = await loadStatuses();
+  document.getElementById('of-status').innerHTML = statuses.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  renderOrderItemsForm();
+  openModal('m-order');
+}
+
+async function editOrder(id) {
+  try {
+    const r = await api('GET', '/orders/' + id);
+    const o = r.data;
+    editOrderId = id;
+    orderItems = (o.items||[]).map(i => ({ products_id: i.products_id, price: i.price }));
+    document.getElementById('m-order-title').textContent = 'Редактировать заказ #' + id;
+    document.getElementById('of-address').value = o.address;
+    // Fill clients
+    const clr = await api('GET', '/clients?limit=500');
+    document.getElementById('of-client').innerHTML = (clr.data||[]).map(c =>
+      `<option value="${c.id}" ${c.id==o.users_id?'selected':''}>${c.firstname} ${c.lastname} (${c.phone})</option>`).join('');
+    const statuses = await loadStatuses();
+    document.getElementById('of-status').innerHTML = statuses.map(s =>
+      `<option value="${s.id}" ${s.id==o.orders_status_id?'selected':''}>${s.name}</option>`).join('');
+    renderOrderItemsForm();
+    openModal('m-order');
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+function addOrderItem() { orderItems.push({ products_id: '', price: 0 }); renderOrderItemsForm(); }
+function removeOrderItem(i) { orderItems.splice(i, 1); renderOrderItemsForm(); }
+
+function renderOrderItemsForm() {
+  const products = cache.products || [];
+  document.getElementById('oi-list').innerHTML = orderItems.map((item, i) =>
+    `<div class="oi-row">
+      <select class="fs" onchange="updateOI(${i},'products_id',this.value)">
+        <option value="">— Товар —</option>
+        ${products.map(p => `<option value="${p.id}" ${String(item.products_id)==String(p.id)?'selected':''}>${p.name}</option>`).join('')}
+      </select>
+      <input class="fi" type="number" value="${item.price}" placeholder="Цена" onchange="updateOI(${i},'price',this.value)">
+      <button class="abtn ad" onclick="removeOrderItem(${i})"><i class="fas fa-times"></i></button>
+    </div>`).join('');
+  const total = orderItems.reduce((s, i) => s + Number(i.price), 0);
+  document.getElementById('oi-total').textContent = fp(total);
+}
+
+function updateOI(i, field, val) {
+  if (field === 'price') { orderItems[i].price = Number(val); }
+  else {
+    orderItems[i].products_id = Number(val);
+    if (val && !orderItems[i].price) {
+      const p = (cache.products||[]).find(x => x.id == val);
+      if (p) { orderItems[i].price = p.price; }
+    }
+  }
+  renderOrderItemsForm();
+}
+
+async function saveOrder() {
+  const users_id = Number(document.getElementById('of-client').value);
+  const orders_status_id = Number(document.getElementById('of-status').value);
+  const address = document.getElementById('of-address').value.trim();
+  if (!users_id || !address) { notify('Укажите клиента и адрес', 'err'); return; }
+  try {
+    const body = { users_id, orders_status_id, address, items: orderItems.filter(i => i.products_id) };
+    if (editOrderId) { await api('PUT', '/orders/' + editOrderId, body); }
+    else { await api('POST', '/orders', body); }
+    closeModal('m-order');
+    renderOrders();
+    renderDashboard();
+    notify(editOrderId ? 'Заказ обновлён' : 'Заказ создан');
+    editOrderId = null;
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+async function viewOrder(id) {
+  try {
+    const r = await api('GET', '/orders/' + id);
+    const o = r.data;
+    const statuses = await loadStatuses();
+    const st = statuses.find(s => s.id == o.orders_status_id) || { name: '—' };
+    const sc = statusClass(o.orders_status_id);
+    document.getElementById('vo-id').textContent = '#' + o.id;
+    document.getElementById('vo-content').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+        <div><div class="fl">Клиент</div><div style="font-weight:600">${o.firstname||''} ${o.lastname||''}</div><div style="color:var(--bark3);font-size:12px">${o.phone||''}</div></div>
+        <div><div class="fl">Статус</div><span class="badge ${sc}">${st.name}</span></div>
+        <div><div class="fl">Адрес доставки</div><div>${o.address}</div></div>
+        <div><div class="fl">Дата</div><div>${fd(o.datetime)}</div></div>
+      </div>
+      <div class="fl">Состав заказа</div>
+      <table class="data-table" style="margin-top:8px">
+        <thead><tr><th>Товар</th><th>Цена</th></tr></thead>
+        <tbody>${(o.items||[]).map(it => `<tr><td>${it.product_name||'—'}</td><td><strong>${fp(it.price)}</strong></td></tr>`).join('')}</tbody>
+        <tfoot><tr>
+          <td style="font-weight:700;padding:12px 16px;border-top:2px solid var(--border)">Итого</td>
+          <td style="font-weight:800;color:var(--rose);padding:12px 16px;border-top:2px solid var(--border)">${fp(o.total||0)}</td>
+        </tr></tfoot>
+      </table>`;
+    openModal('m-view-order');
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+let editClientId = null;
+
+async function renderClients() {
+  const q = document.getElementById('cl-search').value;
+  document.getElementById('cl-tbody').innerHTML = '<tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
+  try {
+    let url = '/clients?limit=200';
+    if (q) url += '&search=' + encodeURIComponent(q);
+    const r = await api('GET', url);
+    const clients = r.data || [];
+    document.getElementById('cl-count').textContent = '(' + (r.total || clients.length) + ')';
+    document.getElementById('cl-pagi').textContent = (r.total || clients.length) + ' клиентов';
+
+    if (!clients.length) {
+      document.getElementById('cl-tbody').innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><h3>Нет клиентов</h3></div></td></tr>';
+      return;
+    }
+    document.getElementById('cl-tbody').innerHTML = clients.map((c, i) =>
+      `<tr>
+        <td>${i+1}</td>
+        <td><div style="display:flex;align-items:center;gap:10px">
+          <div class="ava" style="background:${avatarBg(c.firstname||'?')};color:#fff">${initials(c)}</div>
+          <div><div style="font-weight:600">${c.lastname} ${c.firstname}</div>${c.middlename?`<div style="font-size:11px;color:var(--bark3)">${c.middlename}</div>`:''}</div>
+        </div></td>
+        <td>${c.phone}</td>
+        <td>${c.email||'—'}</td>
+        <td style="max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.address||'—'}</td>
+        <td><span class="badge bp">${c.orders_count||0}</span></td>
+        <td>
+          <button class="abtn ae" onclick="editClient(${c.id})"><i class="fas fa-pen"></i></button>
+          <button class="abtn ad" onclick="confirmDelete('client',${c.id},'клиента ${c.firstname} ${c.lastname}')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`
+    ).join('');
+  } catch (e) {
+    document.getElementById('cl-tbody').innerHTML = `<tr><td colspan="7" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+  }
+}
+
+function openAddClient() {
+  editClientId = null;
+  document.getElementById('m-client-title').textContent = 'Добавить клиента';
+  ['clf-lastname','clf-firstname','clf-middlename','clf-phone','clf-email','clf-address'].forEach(id => document.getElementById(id).value = '');
+  openModal('m-client');
+}
+
+async function editClient(id) {
+  try {
+    const r = await api('GET', '/clients/' + id);
+    const c = r.data;
+    editClientId = id;
+    document.getElementById('m-client-title').textContent = 'Редактировать клиента';
+    document.getElementById('clf-lastname').value = c.lastname || '';
+    document.getElementById('clf-firstname').value = c.firstname || '';
+    document.getElementById('clf-middlename').value = c.middlename || '';
+    document.getElementById('clf-phone').value = c.phone || '';
+    document.getElementById('clf-email').value = c.email || '';
+    document.getElementById('clf-address').value = c.address || '';
+    openModal('m-client');
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+async function saveClient() {
+  const lastname = document.getElementById('clf-lastname').value.trim();
+  const firstname = document.getElementById('clf-firstname').value.trim();
+  const phone = document.getElementById('clf-phone').value.trim();
+  if (!lastname || !firstname || !phone) { notify('Заполните ФИО и телефон', 'err'); return; }
+  const body = {
+    lastname, firstname,
+    middlename: document.getElementById('clf-middlename').value.trim(),
+    phone,
+    email: document.getElementById('clf-email').value.trim(),
+    address: document.getElementById('clf-address').value.trim()
+  };
+  try {
+    if (editClientId) { await api('PUT', '/clients/' + editClientId, body); }
+    else { await api('POST', '/clients', body); }
+    closeModal('m-client');
+    renderClients();
+    notify(editClientId ? 'Клиент обновлён' : 'Клиент добавлен');
+    editClientId = null;
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+}
+
+
+const deleteUrls = { product: '/products/', category: '/categories/', flower: '/flowers/', order: '/orders/', client: '/clients/' };
+const afterDelete = { product: renderProducts, category: renderCategories, flower: renderFlowers, order: renderOrders, client: renderClients };
+
+function confirmDelete(type, id, label) {
+  document.getElementById('confirm-text').textContent = `Вы уверены, что хотите удалить ${label}? Это действие нельзя отменить.`;
+  document.getElementById('confirm-btn').onclick = async () => {
+    try {
+      await api('DELETE', deleteUrls[type] + id);
+      closeModal('m-confirm');
+      if (afterDelete[type]) afterDelete[type]();
+      if (type !== 'category') renderDashboard();
+      else { cache.categories = null; }
+      notify('Удалено');
+    } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+  };
+  openModal('m-confirm');
+}
+</script>
+</body>
+</html>
