@@ -1,4 +1,4 @@
-﻿const router = require('express').Router();
+const router = require('express').Router();
 const path = require('path');
 const fs = require('fs');
 const db = require('../db');
@@ -111,10 +111,10 @@ router.post('/', requireAdmin, async (req, res) => {
     }
 
     const result = await db.query(
-      `INSERT INTO products (name, price, description)
-       VALUES ($1, $2, $3)
+      `INSERT INTO products (name, price, description, category_id)
+       VALUES ($1, $2, $3, $4)
        RETURNING *`,
-      [name.trim(), parseFloat(price), description || '']
+      [name.trim(), parseFloat(price), description || '', category_id || null]
     );
     const product = result.rows[0];
 
