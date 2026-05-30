@@ -296,7 +296,7 @@
         customer_name: name,
         customer_phone: phone,
         address: address,
-        items: cart.map(item => ({ products_id: isNaN(parseInt(item.id)) ? 0 : parseInt(item.id), price: Number(item.price), quantity: item.quantity || 1 })),
+        items: cart.map(item => ({ products_id: isNaN(parseInt(item.id)) ? null : parseInt(item.id), price: Number(item.price), quantity: item.quantity || 1 })),
         total: total,
         orders_status_id: 1
       };
