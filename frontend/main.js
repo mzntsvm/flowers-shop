@@ -57,29 +57,6 @@
       async getCategories() { return this.request(this.endpoints.categories); }
       
       async createOrder(orderData) {
-        if (false) {
-          const orders = JSON.parse(localStorage.getItem('flowerOrders')) || [];
-          const newOrder = {
-            id: orders.length + 1,
-            users_id: orderData.users_id || 1,
-            orders_status_id: 1,
-            address: orderData.address,
-            datetime: Math.floor(Date.now() / 1000),
-            items: orderData.items,
-            total: orderData.total,
-            customer_name: orderData.customer_name,
-            customer_phone: orderData.customer_phone,
-            created_at: new Date().toISOString()
-          };
-          orders.push(newOrder);
-          localStorage.setItem('flowerOrders', JSON.stringify(orders));
-          return Promise.resolve({ 
-            success: true, 
-            message: 'Заказ успешно создан', 
-            orderId: 'ORD-' + newOrder.id,
-            order: newOrder
-          });
-        }
         return this.request(this.endpoints.orders, { 
           method: 'POST', 
           body: JSON.stringify(orderData) 
@@ -87,17 +64,6 @@
       }
       
       async registerUser(userData) {
-        if (false) {
-          const users = JSON.parse(localStorage.getItem('flowerUsers')) || [];
-          const newUser = {
-            id: users.length + 1,
-            ...userData,
-            created_at: Math.floor(Date.now() / 1000)
-          };
-          users.push(newUser);
-          localStorage.setItem('flowerUsers', JSON.stringify(users));
-          return Promise.resolve({ success: true, user: newUser });
-        }
         return this.request(this.endpoints.users, {
           method: 'POST',
           body: JSON.stringify(userData)
@@ -183,7 +149,8 @@
     let currentSort = 'popularity';
     let searchQuery = '';
     let products = [...allProducts];
-let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
+    let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
+    
     (async function loadFromAPI() {
         try {
             const res = await fetch('https://flowers-shop-h9ns.onrender.com/api/products?limit=200');
@@ -194,7 +161,7 @@ let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
                     return {
                         ...item,
                         price: Number(item.price),
-                        image: (item.photos && item.photos[0]) ? item.photos[0] : (local ? local.image : null) || `images/${item.id}.jpeg`,
+                        image: (local ? local.image : null) || `images/${item.id}.jpeg`,
                         imgIcon: local ? local.imgIcon : '💐',
                         tags: local ? local.tags : [],
                         popularity: local ? local.popularity : 0,
@@ -329,7 +296,7 @@ let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
         customer_name: name,
         customer_phone: phone,
         address: address,
-        items: cart.map(item => ({ products_id: parseInt(item.id), price: Number(item.price), quantity: item.quantity || 1 })),
+        items: cart.map(item => ({ products_id: isNaN(parseInt(item.id)) ? 0 : parseInt(item.id), price: Number(item.price), quantity: item.quantity || 1 })),
         total: total,
         orders_status_id: 1
       };
@@ -371,7 +338,7 @@ let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:#8b7355;"><i class="fas fa-search" style="font-size:48px; opacity:0.3;"></i><p>Ничего не найдено</p></div>`;
         return;
       }
-      grid.innerHTML = filtered.map(prod => `<div class="product-card"><div class="product-img"><img src="${prod.image}" onerror="this.src='images/'+${prod.id}+'.jpeg'" alt="${prod.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-size:56px;\\'>${prod.imgIcon}</span>'"></div><div class="product-cat">${getCatName(prod.category_id)}</div><div class="product-title">${prod.name}</div><div class="product-description">${prod.description.substring(0, 60)}...</div><div class="product-price">${formatPrice(prod.price)} <small>₽</small></div><div class="product-actions"><button class="btn-add-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> В корзину</button></div></div>`).join('');
+      grid.innerHTML = filtered.map(prod => `<div class="product-card"><div class="product-img"><img src="${prod.image}" alt="${prod.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-size:56px;\\'>${prod.imgIcon}</span>'"></div><div class="product-cat">${getCatName(prod.category_id)}</div><div class="product-title">${prod.name}</div><div class="product-description">${prod.description.substring(0, 60)}...</div><div class="product-price">${formatPrice(prod.price)} <small>₽</small></div><div class="product-actions"><button class="btn-add-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> В корзину</button></div></div>`).join('');
       document.querySelectorAll('.btn-add-cart').forEach(btn => {
         btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); if (product) addToCart(product); });
       });
@@ -381,6 +348,52 @@ let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
 
     window.addToCartFromModal = (productId) => { const product = products.find(p => p.id === productId); if (product) addToCart(product); closeProductModal(); };
     window.closeProductModal = () => { document.getElementById('productModal').classList.remove('active'); };
+
+    function renderConstructor() {
+      let total = 0;
+      let html = '<div class="constructor-grid">';
+      
+      html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-fan"></i> Цветы</h3>';
+      bouquetComponents.flowers.forEach(f => {
+        const qty = selectedComponents.flowers[f.id] || 0;
+        total += f.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${f.icon} ${f.name}</div><div class="constructor-item-price">${formatPrice(f.price)} ₽ / шт</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div>';
+      
+      html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-leaf"></i> Зелень</h3>';
+      bouquetComponents.greenery.forEach(g => {
+        const qty = selectedComponents.greenery[g.id] || 0;
+        total += g.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${g.icon} ${g.name}</div><div class="constructor-item-price">${formatPrice(g.price)} ₽ / шт</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div>';
+      
+      html += '<div class="constructor-section" style="grid-column: span 2;"><h3 style="margin-bottom:16px;"><i class="fas fa-gift"></i> Упаковка</h3>';
+      bouquetComponents.packaging.forEach(p => {
+        const qty = selectedComponents.packaging[p.id] || 0;
+        total += p.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${p.icon} ${p.name}</div><div class="constructor-item-price">${formatPrice(p.price)} ₽</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div></div>';
+      
+      html += `<div class="constructor-total"><span>Итого букет:</span><span>${formatPrice(total)} ₽</span></div><button class="checkout-btn" onclick="window.addCustomBouquetToCart()"><i class="fas fa-cart-plus"></i> Добавить в корзину</button>`;
+      constructorContent.innerHTML = html;
+    }
+
+    window.updateComponent = (type, id, delta) => {
+      let target;
+      if (type === 'flower') target = selectedComponents.flowers;
+      else if (type === 'green') target = selectedComponents.greenery;
+      else target = selectedComponents.packaging;
+      
+      const current = target[id] || 0;
+      const newVal = current + delta;
+      if (newVal < 0) return;
+      if (newVal === 0) delete target[id];
+      else target[id] = newVal;
+      renderConstructor();
+    };
 
     window.addCustomBouquetToCart = () => {
       let total = 0; let description = [];
@@ -409,85 +422,7 @@ let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
         }
       });
     }
-function renderConstructor() {
-  let total = 0;
-  let html = '<div class="constructor-grid">';
-  
-  html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-fan"></i> Цветы</h3>';
-  bouquetComponents.flowers.forEach(f => {
-    const qty = selectedComponents.flowers[f.id] || 0;
-    total += f.price * qty;
-    html += `
-      <div class="constructor-item">
-        <div class="constructor-item-info">
-          <div class="constructor-item-name">${f.icon} ${f.name}</div>
-          <div class="constructor-item-price">${formatPrice(f.price)} ₽ / шт</div>
-        </div>
-        <div class="constructor-item-controls">
-          <button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, -1)">−</button>
-          <span class="constructor-quantity">${qty}</span>
-          <button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, 1)">+</button>
-        </div>
-      </div>`;
-  });
-  html += '</div>';
-  
-  html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-leaf"></i> Зелень</h3>';
-  bouquetComponents.greenery.forEach(g => {
-    const qty = selectedComponents.greenery[g.id] || 0;
-    total += g.price * qty;
-    html += `
-      <div class="constructor-item">
-        <div class="constructor-item-info">
-          <div class="constructor-item-name">${g.icon} ${g.name}</div>
-          <div class="constructor-item-price">${formatPrice(g.price)} ₽ / шт</div>
-        </div>
-        <div class="constructor-item-controls">
-          <button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, -1)">−</button>
-          <span class="constructor-quantity">${qty}</span>
-          <button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, 1)">+</button>
-        </div>
-      </div>`;
-  });
-  html += '</div>';
-  
-  html += '<div class="constructor-section" style="grid-column: span 2;"><h3 style="margin-bottom:16px;"><i class="fas fa-gift"></i> Упаковка</h3>';
-  bouquetComponents.packaging.forEach(p => {
-    const qty = selectedComponents.packaging[p.id] || 0;
-    total += p.price * qty;
-    html += `
-      <div class="constructor-item">
-        <div class="constructor-item-info">
-          <div class="constructor-item-name">${p.icon} ${p.name}</div>
-          <div class="constructor-item-price">${formatPrice(p.price)} ₽</div>
-        </div>
-        <div class="constructor-item-controls">
-          <button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, -1)">−</button>
-          <span class="constructor-quantity">${qty}</span>
-          <button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, 1)">+</button>
-        </div>
-      </div>`;
-  });
-  html += '</div></div>';
-  
-  html += `<div class="constructor-total"><span>Итого букет:</span><span>${formatPrice(total)} ₽</span></div>
-    <button class="checkout-btn" onclick="window.addCustomBouquetToCart()"><i class="fas fa-cart-plus"></i> Добавить в корзину</button>`;
-  constructorContent.innerHTML = html;
-}
 
-window.updateComponent = (type, id, delta) => {
-  let target;
-  if (type === 'flower') target = selectedComponents.flowers;
-  else if (type === 'green') target = selectedComponents.greenery;
-  else target = selectedComponents.packaging;
-  
-  const current = target[id] || 0;
-  const newVal = current + delta;
-  if (newVal < 0) return;
-  if (newVal === 0) delete target[id];
-  else target[id] = newVal;
-  renderConstructor();
-};
     function initUI() {
       const categoryTabs = document.getElementById('categoryTabs');
       let tabsHtml = `<div class="cat-tab ${0 === activeCategory ? 'active' : ''}" data-cat="0"><i class="fas fa-border-all"></i> Все цветы</div>`;
