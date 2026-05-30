@@ -15,11 +15,12 @@ router.post('/admin-login', async (req, res) => {
     }
     const token = jwt.sign(
       { id: 0, login, role: 'admin' },
-      process.env.JWT_SECRET,
+      process.env.JWT_SECRET || 'secret',
       { expiresIn: '8h' }
     );
     res.json({ success: true, token });
   } catch (err) {
+    console.error('LOGIN ERROR:', err.message);
     res.status(500).json({ success: false, message: 'Ошибка сервера' });
   }
 });
