@@ -1,3 +1,4 @@
+```js
 (function(){
     "use strict";
 
@@ -183,6 +184,7 @@
     let currentSort = 'popularity';
     let searchQuery = '';
     let products = [...allProducts];
+    let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
 
     (async function loadFromAPI() {
         try {
@@ -379,6 +381,52 @@
 
     function getCatName(categoryId) { const cat = categories.find(c => c.id === categoryId); return cat ? cat.name : 'Другое'; }
 
+    function renderConstructor() {
+      let total = 0;
+      let html = '<div class="constructor-grid">';
+      
+      html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-fan"></i> Цветы</h3>';
+      bouquetComponents.flowers.forEach(f => {
+        const qty = selectedComponents.flowers[f.id] || 0;
+        total += f.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${f.icon} ${f.name}</div><div class="constructor-item-price">${formatPrice(f.price)} ₽ / шт</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('flower',${f.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div>';
+      
+      html += '<div class="constructor-section"><h3 style="margin-bottom:16px;"><i class="fas fa-leaf"></i> Зелень</h3>';
+      bouquetComponents.greenery.forEach(g => {
+        const qty = selectedComponents.greenery[g.id] || 0;
+        total += g.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${g.icon} ${g.name}</div><div class="constructor-item-price">${formatPrice(g.price)} ₽ / шт</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('green',${g.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div>';
+      
+      html += '<div class="constructor-section" style="grid-column: span 2;"><h3 style="margin-bottom:16px;"><i class="fas fa-gift"></i> Упаковка</h3>';
+      bouquetComponents.packaging.forEach(p => {
+        const qty = selectedComponents.packaging[p.id] || 0;
+        total += p.price * qty;
+        html += `<div class="constructor-item"><div class="constructor-item-info"><div class="constructor-item-name">${p.icon} ${p.name}</div><div class="constructor-item-price">${formatPrice(p.price)} ₽</div></div><div class="constructor-item-controls"><button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, -1)">−</button><span class="constructor-quantity">${qty}</span><button class="quantity-btn" onclick="window.updateComponent('pack',${p.id}, 1)">+</button></div></div>`;
+      });
+      html += '</div></div>';
+      
+      html += `<div class="constructor-total"><span>Итого букет:</span><span>${formatPrice(total)} ₽</span></div><button class="checkout-btn" onclick="window.addCustomBouquetToCart()"><i class="fas fa-cart-plus"></i> Добавить в корзину</button>`;
+      constructorContent.innerHTML = html;
+    }
+
+    window.updateComponent = (type, id, delta) => {
+      let target;
+      if (type === 'flower') target = selectedComponents.flowers;
+      else if (type === 'green') target = selectedComponents.greenery;
+      else target = selectedComponents.packaging;
+      
+      const current = target[id] || 0;
+      const newVal = current + delta;
+      if (newVal < 0) return;
+      if (newVal === 0) delete target[id];
+      else target[id] = newVal;
+      renderConstructor();
+    };
+
     window.addToCartFromModal = (productId) => { const product = products.find(p => p.id === productId); if (product) addToCart(product); closeProductModal(); };
     window.closeProductModal = () => { document.getElementById('productModal').classList.remove('active'); };
 
@@ -416,23 +464,4 @@
       tabsHtml += categories.map(cat => `<div class="cat-tab" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`).join('');
       categoryTabs.innerHTML = tabsHtml;
       document.querySelectorAll('.cat-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          activeCategory = parseInt(tab.dataset.cat, 10);
-          document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          renderProducts();
-        });
-      });
-      sortSelect.addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
-      document.getElementById('cartIcon').addEventListener('click', () => { renderCart(); cartModal.classList.add('active'); });
-      document.getElementById('closeCartModal').addEventListener('click', () => { cartModal.classList.remove('active'); });
-      cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
-      document.getElementById('constructorIcon').addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
-      document.getElementById('closeConstructorModal').addEventListener('click', () => { constructorModal.classList.remove('active'); });
-      constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
-    }
-
-    initUI();
-    renderProducts();
-    updateCartCount();
-  })();
+        tab.addEventListener
