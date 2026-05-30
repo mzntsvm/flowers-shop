@@ -166,7 +166,7 @@ console.log('Заказ от:', customer_name, 'телефон:', customer_phone
     const order = orderResult.rows[0];
 
     for (const item of items) {
-      if (!item.products_id || !item.price) continue;
+      if (!item.price) continue;
       await client.query(
         'INSERT INTO orders_products (products_id, orders_id, price) VALUES ($1, $2, $3)',
         [item.products_id, order.id, parseFloat(item.price)]
