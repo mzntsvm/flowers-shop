@@ -17,10 +17,9 @@
 }
 body{font-family:var(--font);background:var(--cream);color:var(--bark);display:flex;min-height:100vh;font-size:14px}
 
-/* LOGIN SCREEN */
 .login-screen{position:fixed;inset:0;background:var(--bark);display:flex;align-items:center;justify-content:center;z-index:9999}
 .login-screen.hidden{display:none}
-.login-box{background:#fff;border-radius:20px;padding:40px;width:360px}
+.login-box{background:#fff;border-radius:20px;padding:40px;width:360px;max-width:90vw}
 .login-logo{text-align:center;margin-bottom:28px}
 .login-logo-text{font-size:26px;font-weight:800;color:var(--bark)}
 .login-logo-text span{color:var(--rose)}
@@ -28,8 +27,7 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .login-error{background:#ffebee;color:#c62828;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
 .login-error.show{display:block}
 
-/* SIDEBAR */
-.sidebar{width:var(--sidebar-w);background:var(--bark);position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:200}
+.sidebar{width:var(--sidebar-w);background:var(--bark);position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:200;transition:transform .3s}
 .sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
 .sidebar-logo .logo-text{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px}
 .sidebar-logo .logo-text span{color:var(--rose-mid)}
@@ -50,20 +48,18 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .sidebar-logout{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:16px;padding:4px}
 .sidebar-logout:hover{color:#fff}
 
-/* MAIN */
 .main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
-.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
 .page-title{font-size:17px;font-weight:700;color:var(--bark);letter-spacing:-0.3px}
 .breadcrumb{font-size:12px;color:var(--bark3)}
 .topbar-right{display:flex;align-items:center;gap:8px}
-.tbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--bark2);cursor:pointer;transition:all .2s}
+.tbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--bark2);cursor:pointer;transition:all .2s;white-space:nowrap}
 .tbtn:hover{background:var(--cream2)}
 .tbtn.primary{background:var(--rose);border-color:var(--rose);color:#fff}
 .tbtn.primary:hover{background:var(--rose-dark)}
 .tbtn:disabled{opacity:.5;cursor:not-allowed}
-.content{flex:1;padding:24px 28px}
+.content{flex:1;padding:20px}
 
-/* STATS */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
 .stat-card{background:var(--white);border-radius:14px;padding:20px 22px;border:1px solid var(--border)}
 .stat-label{font-size:12px;color:var(--bark3);font-weight:500;margin-bottom:8px}
@@ -74,16 +70,14 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .stat-card.rose-card .stat-label,.stat-card.rose-card .stat-val,.stat-card.rose-card .stat-sub{color:#fff}
 .stat-card.rose-card .stat-icon{background:rgba(255,255,255,0.2);color:#fff}
 
-/* PANEL */
 .panel{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
-.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .panel-title{font-size:14px;font-weight:700;color:var(--bark)}
 .panel-body{padding:20px}
 
-/* TABLE */
 .data-table{width:100%;border-collapse:collapse}
-.data-table th{font-size:11px;font-weight:600;color:var(--bark3);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);background:var(--cream);white-space:nowrap}
-.data-table td{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,0.04);vertical-align:middle;font-size:13.5px}
+.data-table th{font-size:11px;font-weight:600;color:var(--bark3);text-transform:uppercase;letter-spacing:.8px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--cream);white-space:nowrap}
+.data-table td{padding:11px 12px;border-bottom:1px solid rgba(0,0,0,0.04);vertical-align:middle;font-size:13px}
 .data-table tr:last-child td{border-bottom:none}
 .data-table tr:hover td{background:var(--cream)}
 .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--cream2);display:flex;align-items:center;justify-content:center;color:var(--bark3);font-size:18px;border:1px solid var(--border);flex-shrink:0;overflow:hidden}
@@ -92,15 +86,13 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .prod-name{font-weight:600;color:var(--bark)}
 .prod-cat{font-size:12px;color:var(--bark3);margin-top:2px}
 
-/* BADGES */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
 .bg{background:#e8f5e9;color:#2e7d32}
 .ba{background:#fff8e1;color:#f57f17}
 .br{background:#ffebee;color:#c62828}
 .bb{background:#e3f2fd;color:#1565c0}
 .bp{background:var(--rose-light);color:var(--rose-dark)}
 
-/* FORMS */
 .fg{margin-bottom:14px}
 .fl{display:block;font-size:12px;font-weight:600;color:var(--bark2);margin-bottom:5px}
 .fi,.fs,.ft{width:100%;padding:9px 14px;border:1.5px solid var(--cream3);border-radius:9px;font-family:var(--font);font-size:13.5px;color:var(--bark);background:var(--white);transition:border .2s;outline:none}
@@ -108,7 +100,6 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .ft{resize:vertical;min-height:75px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
-/* UPLOAD */
 .upload-zone{border:2px dashed var(--cream3);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--cream)}
 .upload-zone:hover{border-color:var(--rose);background:var(--rose-light)}
 .upload-zone i{font-size:28px;color:var(--bark3);margin-bottom:8px}
@@ -119,48 +110,37 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .upi img{width:100%;height:100%;object-fit:cover}
 .upi .rm{position:absolute;top:3px;right:3px;width:18px;height:18px;background:rgba(0,0,0,0.55);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:#fff;border:none}
 
-/* SEARCH */
 .search-box{display:flex;align-items:center;gap:8px;background:var(--cream2);border:1.5px solid var(--cream3);border-radius:9px;padding:7px 12px}
 .search-box:focus-within{border-color:var(--rose);background:#fff}
 .search-box i{color:var(--bark3);font-size:13px}
 .search-box input{border:none;background:transparent;font-family:var(--font);font-size:13.5px;color:var(--bark);outline:none;width:200px}
 
-/* MODAL */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .modal-overlay.open{display:flex}
-.modal-box{background:var(--white);border-radius:18px;padding:28px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative}
+.modal-box{background:var(--white);border-radius:18px;padding:24px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative}
 .modal-box.lg{width:660px}
 .modal-title{font-size:17px;font-weight:800;color:var(--bark);margin-bottom:18px}
 .mclose{position:absolute;top:18px;right:20px;width:30px;height:30px;background:var(--cream2);border:none;border-radius:8px;cursor:pointer;font-size:16px;color:var(--bark3);display:flex;align-items:center;justify-content:center}
 .mclose:hover{background:var(--cream3)}
-.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap}
 
-/* PAGES */
 .page{display:none}
 .page.active{display:block}
 
-/* FILTERS */
 .filters-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .pagi{padding:12px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--bark3)}
 
-/* ACTION BTNS */
 .abtn{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--bark3);display:inline-flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;margin-left:3px}
 .abtn:hover{background:var(--cream2);color:var(--bark)}
 .abtn.ae:hover{background:#e3f2fd;color:#1565c0;border-color:#bbdefb}
 .abtn.ad:hover{background:#ffebee;color:#c62828;border-color:#ffcdd2}
 
-/* AVATAR */
 .ava{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
 
-/* NOTIF */
 .notif{position:fixed;top:20px;right:20px;background:var(--bark);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:500;z-index:9000;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.2)}
 .notif.show{display:flex;animation:slideIn .3s ease}
-.notif i{font-size:15px}
-.notif.err i{color:#f48fb1}
-.notif.ok i{color:#a5d6a7}
 @keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
 
-/* LOADING */
 .loading{display:flex;align-items:center;justify-content:center;padding:40px;color:var(--bark3);gap:10px}
 .loading i{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -168,7 +148,6 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .empty-state i{font-size:42px;margin-bottom:14px;opacity:.35}
 .empty-state h3{font-size:15px;font-weight:600;color:var(--bark2)}
 
-/* RECENT */
 .rec-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
 .rec-item:last-child{border-bottom:none}
 .rec-icon{width:36px;height:36px;border-radius:10px;background:var(--rose-light);display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:13px;flex-shrink:0}
@@ -177,26 +156,55 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 .rec-meta{font-size:11px;color:var(--bark3);margin-top:2px}
 .rec-price{font-weight:700;color:var(--rose);font-size:13px;white-space:nowrap}
 
-/* ORDER ITEMS in form */
 .oi-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
 .oi-row .fs{flex:2}
 .oi-row .fi{flex:1}
 .order-total-box{background:var(--cream);border-radius:10px;padding:14px 16px;margin-top:8px;display:flex;justify-content:space-between;font-weight:700;font-size:15px}
 .order-total-box span:last-child{color:var(--rose)}
 
-/* Two col */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 
-/* Mini chart */
 .mini-chart{display:flex;align-items:flex-end;gap:3px;height:56px}
 .mbar{flex:1;background:var(--rose-light);border-radius:3px 3px 0 0;cursor:pointer;transition:background .2s;min-height:4px}
 .mbar:hover{background:var(--rose)}
 .mbar-labels{display:flex;gap:3px;margin-top:4px}
 .mbar-label{flex:1;font-size:9px;color:var(--bark3);text-align:center}
+
+.menu-toggle{display:none;background:none;border:none;color:var(--bark);font-size:22px;cursor:pointer;padding:4px}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:199}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-toggle{display:block}
+  .sidebar-overlay.open{display:block}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .topbar{padding:0 14px}
+  .topbar-right .tbtn{font-size:12px;padding:6px 10px}
+  .page-title{font-size:15px}
+  .content{padding:14px}
+  .filters-row{gap:6px}
+  .search-box input{width:120px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:8px 6px}
+  .frow{grid-template-columns:1fr}
+  .modal-box{padding:18px}
+}
+
+@media (max-width: 480px) {
+  .stats-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stat-card{padding:14px}
+  .stat-val{font-size:20px}
+  .topbar-right .tbtn span{display:none}
+  .topbar-right .tbtn i{margin:0}
+  .panel-body{padding:12px}
+}
 </style>
 </head>
 <body>
-
 
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
@@ -219,6 +227,7 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
   </div>
 </div>
 
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
 <aside class="sidebar" id="sidebar" style="display:none">
   <div class="sidebar-logo">
@@ -227,14 +236,12 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
   </div>
   <nav class="sidebar-nav">
     <div class="nav-section-label">Главное</div>
-    <div class="nav-item active" onclick="showPage('dashboard')"><i class="fas fa-chart-pie"></i> Дашборд</div>
+    <div class="nav-item active" onclick="showPage('dashboard');toggleSidebar()"><i class="fas fa-chart-pie"></i> Дашборд</div>
     <div class="nav-section-label">Каталог</div>
-    <div class="nav-item" onclick="showPage('products')"><i class="fas fa-spa"></i> Товары <span class="nbadge" id="nb-products">—</span></div>
-    <div class="nav-item" onclick="showPage('categories')"><i class="fas fa-tags"></i> Категории</div>
-    <div class="nav-item" onclick="showPage('flowers')"><i class="fas fa-seedling"></i> Цветы</div>
+    <div class="nav-item" onclick="showPage('products');toggleSidebar()"><i class="fas fa-spa"></i> Товары <span class="nbadge" id="nb-products">—</span></div>
+    <div class="nav-item" onclick="showPage('categories');toggleSidebar()"><i class="fas fa-tags"></i> Категории</div>
     <div class="nav-section-label">Продажи</div>
-    <div class="nav-item" onclick="showPage('orders')"><i class="fas fa-box"></i> Заказы <span class="nbadge" id="nb-orders">—</span></div>
-    <div class="nav-item" onclick="showPage('clients')"><i class="fas fa-users"></i> Клиенты</div>
+    <div class="nav-item" onclick="showPage('orders');toggleSidebar()"><i class="fas fa-box"></i> Заказы <span class="nbadge" id="nb-orders">—</span></div>
   </nav>
   <div class="sidebar-bottom">
     <div class="sidebar-user">
@@ -248,15 +255,17 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
   </div>
 </aside>
 
-
 <div class="main" id="mainArea" style="display:none">
   <div class="topbar">
-    <div>
-      <div class="page-title" id="topbar-title">Дашборд</div>
-      <div class="breadcrumb" id="topbar-bc">FlowerShop / Главная</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div>
+        <div class="page-title" id="topbar-title">Дашборд</div>
+        <div class="breadcrumb" id="topbar-bc">FlowerShop / Главная</div>
+      </div>
     </div>
     <div class="topbar-right">
-      <button class="tbtn primary" onclick="showPage('products');openAddProduct()"><i class="fas fa-plus"></i> Добавить товар</button>
+      <button class="tbtn primary" onclick="showPage('products');openAddProduct()"><i class="fas fa-plus"></i> <span>Добавить товар</span></button>
     </div>
   </div>
 
@@ -266,8 +275,8 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
       <div class="stats-grid">
         <div class="stat-card rose-card"><div class="stat-icon"><i class="fas fa-spa"></i></div><div class="stat-label">Товаров</div><div class="stat-val" id="ds-products">—</div><div class="stat-sub">в каталоге</div></div>
         <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-label">Заказов</div><div class="stat-val" id="ds-orders">—</div><div class="stat-sub">всего</div></div>
-        <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-label">Клиентов</div><div class="stat-val" id="ds-clients">—</div><div class="stat-sub">зарегистрировано</div></div>
         <div class="stat-card"><div class="stat-icon"><i class="fas fa-ruble-sign"></i></div><div class="stat-label">Выручка</div><div class="stat-val" id="ds-revenue">—</div><div class="stat-sub">общая сумма</div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-tags"></i></div><div class="stat-label">Категорий</div><div class="stat-val" id="ds-categories">—</div><div class="stat-sub">в каталоге</div></div>
       </div>
       <div class="two-col">
         <div class="panel">
@@ -277,13 +286,6 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
         <div class="panel">
           <div class="panel-header"><div class="panel-title"><i class="fas fa-fire" style="color:var(--rose);margin-right:6px"></i>Топ товаров</div></div>
           <div class="panel-body" id="ds-top-products"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-header"><div class="panel-title"><i class="fas fa-chart-bar" style="color:var(--rose);margin-right:6px"></i>Продажи по дням (демо)</div></div>
-        <div class="panel-body">
-          <div class="mini-chart" id="ds-chart"></div>
-          <div class="mbar-labels" id="ds-chart-labels"></div>
         </div>
       </div>
     </div>
@@ -298,34 +300,26 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
           <option value="price_desc">Цена ↓</option>
           <option value="newest">Новые</option>
         </select>
-        <button class="tbtn primary" onclick="openAddProduct()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить</button>
+        <button class="tbtn primary" onclick="openAddProduct()" style="margin-left:auto"><i class="fas fa-plus"></i> <span>Добавить</span></button>
       </div>
       <div class="panel">
         <div class="panel-header"><div class="panel-title">Товары <span id="p-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
+        <div style="overflow-x:auto">
         <table class="data-table"><thead><tr><th>#</th><th>Товар</th><th>Категория</th><th>Цена</th><th>Статус</th><th style="width:90px">Действия</th></tr></thead>
         <tbody id="p-tbody"><tr><td colspan="6"><div class="loading"><i class="fas fa-spinner"></i> Загрузка...</div></td></tr></tbody></table>
+        </div>
         <div class="pagi" id="p-pagi"></div>
       </div>
     </div>
 
     <div class="page" id="page-categories">
-      <div class="filters-row"><button class="tbtn primary" onclick="openAddCategory()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить категорию</button></div>
+      <div class="filters-row"><button class="tbtn primary" onclick="openAddCategory()" style="margin-left:auto"><i class="fas fa-plus"></i> <span>Добавить категорию</span></button></div>
       <div class="panel">
         <div class="panel-header"><div class="panel-title">Категории</div></div>
-        <table class="data-table"><thead><tr><th>#</th><th>Название</th><th>Цветов</th><th>Товаров</th><th style="width:90px">Действия</th></tr></thead>
+        <div style="overflow-x:auto">
+        <table class="data-table"><thead><tr><th>#</th><th>Название</th><th>Товаров</th><th style="width:90px">Действия</th></tr></thead>
         <tbody id="c-tbody"><tr><td colspan="5"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
-      </div>
-    </div>
-
-    <div class="page" id="page-flowers">
-      <div class="filters-row">
-        <select class="fs" style="width:auto" id="fl-cat-filter" onchange="renderFlowers()"><option value="">Все категории</option></select>
-        <button class="tbtn primary" onclick="openAddFlower()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить цветок</button>
-      </div>
-      <div class="panel">
-        <div class="panel-header"><div class="panel-title">Цветы</div></div>
-        <table class="data-table"><thead><tr><th>#</th><th>Фото</th><th>Название</th><th>Категория</th><th>Описание</th><th style="width:90px">Действия</th></tr></thead>
-        <tbody id="fl-tbody"><tr><td colspan="4"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+        </div>
       </div>
     </div>
 
@@ -333,26 +327,15 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
       <div class="filters-row">
         <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Поиск заказа..." id="o-search" oninput="renderOrders()"></div>
         <select class="fs" style="width:auto" id="o-status-filter" onchange="renderOrders()"><option value="">Все статусы</option></select>
-        <button class="tbtn primary" onclick="openAddOrder()" style="margin-left:auto"><i class="fas fa-plus"></i> Новый заказ</button>
+        <button class="tbtn primary" onclick="openAddOrder()" style="margin-left:auto"><i class="fas fa-plus"></i> <span>Новый заказ</span></button>
       </div>
       <div class="panel">
         <div class="panel-header"><div class="panel-title">Заказы <span id="o-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
+        <div style="overflow-x:auto">
         <table class="data-table"><thead><tr><th>#</th><th>Клиент</th><th>Адрес</th><th>Дата</th><th>Сумма</th><th>Статус</th><th style="width:100px">Действия</th></tr></thead>
         <tbody id="o-tbody"><tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
+        </div>
         <div class="pagi" id="o-pagi"></div>
-      </div>
-    </div>
-
-    <div class="page" id="page-clients">
-      <div class="filters-row">
-        <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Поиск клиента..." id="cl-search" oninput="renderClients()"></div>
-        <button class="tbtn primary" onclick="openAddClient()" style="margin-left:auto"><i class="fas fa-plus"></i> Добавить клиента</button>
-      </div>
-      <div class="panel">
-        <div class="panel-header"><div class="panel-title">Клиенты <span id="cl-count" style="color:var(--bark3);font-weight:400;font-size:12px"></span></div></div>
-        <table class="data-table"><thead><tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Email</th><th>Адрес</th><th>Заказов</th><th style="width:90px">Действия</th></tr></thead>
-        <tbody id="cl-tbody"><tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr></tbody></table>
-        <div class="pagi" id="cl-pagi"></div>
       </div>
     </div>
 
@@ -376,11 +359,7 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
     </div>
     <div class="fg">
       <label class="fl">Фотографии</label>
-      <div class="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="ev.preventDefault();this.style.borderColor='var(--rose)'" ondrop="handleDrop(event)">
-        <i class="fas fa-cloud-arrow-up"></i>
-        <p>Нажмите или перетащите фото</p>
-        <small>JPG, PNG, WebP · до 5 МБ</small>
-      </div>
+      <div class="upload-zone" onclick="document.getElementById('file-input').click()"><i class="fas fa-cloud-arrow-up"></i><p>Нажмите или перетащите фото</p><small>JPG, PNG, WebP · до 5 МБ</small></div>
       <input type="file" id="file-input" accept="image/*" multiple style="display:none" onchange="handleFileInput(event)">
       <div class="upload-preview" id="upload-preview"></div>
     </div>
@@ -403,41 +382,16 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
   </div>
 </div>
 
-<div class="modal-overlay" id="m-flower">
-  <div class="modal-box lg">
-    <button class="mclose" onclick="closeModal('m-flower')">&times;</button>
-    <div class="modal-title" id="m-flower-title">Добавить цветок</div>
-    <div class="frow">
-      <div class="fg"><label class="fl">Название *</label><input class="fi" id="ff-name" placeholder="Роза, Тюльпан..."></div>
-      <div class="fg"><label class="fl">Категория *</label><select class="fs" id="ff-category"><option value="">— Выберите —</option></select></div>
-    </div>
-    <div class="fg"><label class="fl">Описание</label><textarea class="ft" id="ff-desc" placeholder="Краткое описание цветка..."></textarea></div>
-    <div class="fg">
-      <label class="fl">Фотография</label>
-      <div class="upload-zone" id="ff-upload-zone" onclick="document.getElementById('ff-file-input').click()">
-        <i class="fas fa-cloud-arrow-up"></i>
-        <p>Нажмите или перетащите фото</p>
-        <small>JPG, PNG, WebP · до 5 МБ</small>
-      </div>
-      <input type="file" id="ff-file-input" accept="image/*" style="display:none" onchange="handleFlowerFile(event)">
-      <div id="ff-photo-preview" style="margin-top:10px"></div>
-    </div>
-    <div class="modal-footer">
-      <button class="tbtn" onclick="closeModal('m-flower')">Отмена</button>
-      <button class="tbtn primary" id="save-flower-btn" onclick="saveFlower()"><i class="fas fa-check"></i> Сохранить</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal-overlay" id="m-order">
   <div class="modal-box lg">
     <button class="mclose" onclick="closeModal('m-order')">&times;</button>
     <div class="modal-title" id="m-order-title">Новый заказ</div>
     <div class="frow">
-      <div class="fg"><label class="fl">Клиент *</label><select class="fs" id="of-client"><option value="">— Выберите —</option></select></div>
-      <div class="fg"><label class="fl">Статус</label><select class="fs" id="of-status"><option value="1">Новый</option></select></div>
+      <div class="fg"><label class="fl">Клиент</label><input class="fi" id="of-customer-name" placeholder="Имя клиента"></div>
+      <div class="fg"><label class="fl">Телефон</label><input class="fi" id="of-customer-phone" placeholder="+7 (964) 000-00-00"></div>
     </div>
     <div class="fg"><label class="fl">Адрес доставки *</label><input class="fi" id="of-address" placeholder="ул. Ленина, 1"></div>
+    <div class="fg"><label class="fl">Статус</label><select class="fs" id="of-status"><option value="1">Новый</option></select></div>
     <div class="fg">
       <label class="fl">Товары</label>
       <div id="oi-list"></div>
@@ -447,27 +401,6 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
     <div class="modal-footer">
       <button class="tbtn" onclick="closeModal('m-order')">Отмена</button>
       <button class="tbtn primary" onclick="saveOrder()"><i class="fas fa-check"></i> Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="m-client">
-  <div class="modal-box">
-    <button class="mclose" onclick="closeModal('m-client')">&times;</button>
-    <div class="modal-title" id="m-client-title">Добавить клиента</div>
-    <div class="frow">
-      <div class="fg"><label class="fl">Фамилия *</label><input class="fi" id="clf-lastname" placeholder="Иванов"></div>
-      <div class="fg"><label class="fl">Имя *</label><input class="fi" id="clf-firstname" placeholder="Иван"></div>
-    </div>
-    <div class="frow">
-      <div class="fg"><label class="fl">Отчество</label><input class="fi" id="clf-middlename" placeholder="Иванович"></div>
-      <div class="fg"><label class="fl">Телефон *</label><input class="fi" id="clf-phone" placeholder="+7 (964) 000-00-00"></div>
-    </div>
-    <div class="fg"><label class="fl">Email</label><input class="fi" id="clf-email" type="email" placeholder="email@mail.ru"></div>
-    <div class="fg"><label class="fl">Адрес</label><input class="fi" id="clf-address" placeholder="ул. Пушкина, д. 1"></div>
-    <div class="modal-footer">
-      <button class="tbtn" onclick="closeModal('m-client')">Отмена</button>
-      <button class="tbtn primary" onclick="saveClient()"><i class="fas fa-check"></i> Сохранить</button>
     </div>
   </div>
 </div>
@@ -496,19 +429,19 @@ body{font-family:var(--font);background:var(--cream);color:var(--bark);display:f
 <script>
 'use strict';
 
-
 const API_BASE = '/api';
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+}
 
 function getToken() { return localStorage.getItem('adminToken'); }
 
 async function api(method, path, body = null) {
-  const opts = {
-    method,
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + getToken()
-    }
-  };
+  const opts = { method, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() } };
   if (body) opts.body = JSON.stringify(body);
   const res = await fetch(API_BASE + path, opts);
   const json = await res.json().catch(() => ({}));
@@ -518,15 +451,12 @@ async function api(method, path, body = null) {
 
 async function apiUpload(path, formData) {
   const res = await fetch(API_BASE + path, {
-    method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + getToken() },
-    body: formData
+    method: 'POST', headers: { 'Authorization': 'Bearer ' + getToken() }, body: formData
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.message || 'Ошибка загрузки');
   return json;
 }
-
 
 async function doLogin() {
   const login = document.getElementById('loginInput').value.trim();
@@ -534,9 +464,8 @@ async function doLogin() {
   const btn = document.getElementById('loginBtn');
   const err = document.getElementById('loginError');
   err.classList.remove('show');
-  if (!login || !password) { showLoginError('Введите логин и пароль'); return; }
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+  if (!login || !password) { err.textContent = 'Введите логин и пароль'; err.classList.add('show'); return; }
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
   try {
     const data = await api('POST', '/auth/admin-login', { login, password });
     localStorage.setItem('adminToken', data.token);
@@ -545,45 +474,25 @@ async function doLogin() {
     document.getElementById('mainArea').style.display = '';
     initApp();
   } catch (e) {
-    showLoginError(e.message);
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Войти';
+    err.textContent = e.message; err.classList.add('show');
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Войти';
   }
 }
 
-function showLoginError(msg) {
-  const e = document.getElementById('loginError');
-  e.textContent = msg; e.classList.add('show');
-}
-
-function doLogout() {
-  localStorage.removeItem('adminToken');
-  location.reload();
-}
+function doLogout() { localStorage.removeItem('adminToken'); location.reload(); }
 
 document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
-// Проверить токен при загрузке
 if (getToken()) {
   api('GET', '/health').then(() => {
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('sidebar').style.display = '';
     document.getElementById('mainArea').style.display = '';
     initApp();
-  }).catch(() => {
-    localStorage.removeItem('adminToken');
-  });
+  }).catch(() => { localStorage.removeItem('adminToken'); });
 }
 
-
-const cache = {
-  categories: null,
-  products: null,
-  flowers: null,
-  orders: null,
-  clients: null,
-  statuses: null,
-};
+const cache = { categories: null, products: null, orders: null, statuses: null };
 
 async function loadCategories(force = false) {
   if (cache.categories && !force) return cache.categories;
@@ -598,8 +507,7 @@ async function loadStatuses(force = false) {
   return cache.statuses;
 }
 
-
-const pageTitles = { dashboard:'Дашборд', products:'Товары', categories:'Категории', flowers:'Цветы', orders:'Заказы', clients:'Клиенты' };
+const pageTitles = { dashboard:'Дашборд', products:'Товары', categories:'Категории', orders:'Заказы' };
 
 function showPage(p) {
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
@@ -610,10 +518,9 @@ function showPage(p) {
   });
   document.getElementById('topbar-title').textContent = pageTitles[p] || p;
   document.getElementById('topbar-bc').textContent = 'FlowerShop / ' + (pageTitles[p] || p);
-  const loaders = { dashboard: renderDashboard, products: renderProducts, categories: renderCategories, flowers: renderFlowers, orders: renderOrders, clients: renderClients };
+  const loaders = { dashboard: renderDashboard, products: renderProducts, categories: renderCategories, orders: renderOrders };
   if (loaders[p]) loaders[p]();
 }
-
 
 let notifTimer;
 function notify(msg, type = 'ok') {
@@ -631,41 +538,32 @@ function fd(ts) {
   const d = new Date(Number(ts) > 1e10 ? Number(ts) : Number(ts) * 1000);
   return d.toLocaleString('ru', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
 }
-function avatarBg(name) {
-  const cols = ['#c75b5b','#5b7ec7','#5bc79a','#c79a5b','#9a5bc7','#c75b9a'];
-  return cols[(name||'?').charCodeAt(0) % cols.length];
-}
-function initials(c) { return ((c.firstname||'')[0]||(c.lastname||'')[0]||'?').toUpperCase(); }
 function statusClass(id) { return {1:'bb',2:'ba',3:'ba',4:'ba',5:'bg',6:'br'}[id] || 'bb'; }
 
 document.querySelectorAll('.modal-overlay').forEach(el => {
   el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
 });
 
-
 async function initApp() {
   await Promise.all([loadCategories(), loadStatuses()]);
   renderDashboard();
 }
 
-
 async function renderDashboard() {
   try {
-    const [pRes, oRes, clRes] = await Promise.all([
+    const [pRes, oRes] = await Promise.all([
       api('GET', '/products?limit=100'),
-      api('GET', '/orders?limit=100'),
-      api('GET', '/clients?limit=1')
+      api('GET', '/orders?limit=100')
     ]);
-
+    const cats = await loadCategories();
     const products = pRes.data || [];
     const orders = oRes.data || [];
-    const clientTotal = clRes.total || 0;
     const revenue = orders.reduce((s, o) => s + parseFloat(o.total || 0), 0);
 
     document.getElementById('ds-products').textContent = pRes.total || products.length;
     document.getElementById('ds-orders').textContent = oRes.total || orders.length;
-    document.getElementById('ds-clients').textContent = clientTotal;
     document.getElementById('ds-revenue').textContent = fp(revenue);
+    document.getElementById('ds-categories').textContent = cats.length;
     document.getElementById('nb-products').textContent = pRes.total || products.length;
     document.getElementById('nb-orders').textContent = oRes.total || orders.length;
 
@@ -675,14 +573,7 @@ async function renderDashboard() {
     else {
       ro.innerHTML = orders.slice(0, 5).map(o => {
         const st = statuses.find(s => s.id == o.orders_status_id) || { name: '—' };
-        return `<div class="rec-item">
-          <div class="rec-icon"><i class="fas fa-box"></i></div>
-          <div class="rec-info">
-            <div class="rec-name">Заказ #${o.id} · ${o.firstname || ''} ${o.lastname || ''}</div>
-            <div class="rec-meta">${fd(o.datetime)} · ${st.name}</div>
-          </div>
-          <div class="rec-price">${fp(o.total || 0)}</div>
-        </div>`;
+        return `<div class="rec-item"><div class="rec-icon"><i class="fas fa-box"></i></div><div class="rec-info"><div class="rec-name">Заказ #${o.id} · ${o.firstname || ''} ${o.lastname || ''}</div><div class="rec-meta">${fd(o.datetime)} · ${st.name}</div></div><div class="rec-price">${fp(o.total || 0)}</div></div>`;
       }).join('');
     }
 
@@ -690,31 +581,12 @@ async function renderDashboard() {
     const sorted = [...products].sort((a, b) => b.price - a.price).slice(0, 5);
     const maxP = sorted[0] ? sorted[0].price : 1;
     tp.innerHTML = sorted.map(p => `
-      <div style="margin-bottom:12px">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-          <span style="font-size:13px;font-weight:600">${p.name}</span>
-          <span style="font-size:12px;color:var(--bark3)">${fp(p.price)}</span>
-        </div>
-        <div style="background:var(--cream2);border-radius:6px;height:5px">
-          <div style="background:var(--rose);border-radius:6px;height:5px;width:${Math.round(p.price/maxP*100)}%"></div>
-        </div>
-      </div>`).join('') || '<div class="empty-state"><i class="fas fa-spa"></i><h3>Нет товаров</h3></div>';
-
-    const days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-    const vals = [14, 22, 11, 28, 35, 47, 19];
-    const mx = Math.max(...vals);
-    document.getElementById('ds-chart').innerHTML = vals.map(v =>
-      `<div class="mbar" style="height:${Math.round(v/mx*100)}%" title="${v} заказов"></div>`).join('');
-    document.getElementById('ds-chart-labels').innerHTML = days.map(d =>
-      `<div class="mbar-label">${d}</div>`).join('');
-  } catch (e) {
-    notify('Ошибка загрузки дашборда: ' + e.message, 'err');
-  }
+      <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px;font-weight:600">${p.name}</span><span style="font-size:12px;color:var(--bark3)">${fp(p.price)}</span></div><div style="background:var(--cream2);border-radius:6px;height:5px"><div style="background:var(--rose);border-radius:6px;height:5px;width:${Math.round(p.price/maxP*100)}%"></div></div></div>`).join('') || '<div class="empty-state"><i class="fas fa-spa"></i><h3>Нет товаров</h3></div>';
+  } catch (e) { notify('Ошибка загрузки дашборда: ' + e.message, 'err'); }
 }
 
-
 let editProductId = null;
-let productPhotos = []; 
+let productPhotos = [];
 
 async function renderProducts() {
   const q = document.getElementById('p-search').value;
@@ -731,7 +603,6 @@ async function renderProducts() {
     const total = r.total || cache.products.length;
     document.getElementById('p-count').textContent = '(' + total + ')';
     document.getElementById('p-pagi').textContent = total + ' товаров';
-
     await fillCatFilter('p-cat-filter', cat);
 
     if (!cache.products.length) {
@@ -740,23 +611,11 @@ async function renderProducts() {
     }
     document.getElementById('p-tbody').innerHTML = cache.products.map((p, i) => {
       const photo = (p.photos && p.photos[0]) ? `<img src="${p.photos[0]}">` : '<i class="fas fa-image"></i>';
-      const statusBadge = p.status === 'inactive'
-        ? '<span class="badge br"><i class="fas fa-circle" style="font-size:7px"></i> Снят</span>'
-        : '<span class="badge bg"><i class="fas fa-circle" style="font-size:7px"></i> Активен</span>';
-      return `<tr>
-        <td>${i+1}</td>
-        <td><div class="prod-info"><div class="thumb">${photo}</div><div><div class="prod-name">${p.name}</div><div class="prod-cat">${p.category_name||'—'}</div></div></div></td>
-        <td><span class="badge bp">${p.category_name||'—'}</span></td>
-        <td><strong>${fp(p.price)}</strong></td>
-        <td>${statusBadge}</td>
-        <td>
-          <button class="abtn ae" onclick="editProduct(${p.id})" title="Редактировать"><i class="fas fa-pen"></i></button>
-          <button class="abtn ad" onclick="confirmDelete('product',${p.id},'товар «${p.name.replace(/'/g,"\\'")}»')" title="Удалить"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>`;
+      const statusBadge = p.status === 'inactive' ? '<span class="badge br">Снят</span>' : '<span class="badge bg">Активен</span>';
+      return `<tr><td>${i+1}</td><td><div class="prod-info"><div class="thumb">${photo}</div><div><div class="prod-name">${p.name}</div><div class="prod-cat">${p.category_name||'—'}</div></div></div></td><td><span class="badge bp">${p.category_name||'—'}</span></td><td><strong>${fp(p.price)}</strong></td><td>${statusBadge}</td><td><button class="abtn ae" onclick="editProduct(${p.id})"><i class="fas fa-pen"></i></button><button class="abtn ad" onclick="confirmDelete('product',${p.id},'товар «${p.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button></td></tr>`;
     }).join('');
   } catch (e) {
-    document.getElementById('p-tbody').innerHTML = `<tr><td colspan="6" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+    document.getElementById('p-tbody').innerHTML = `<tr><td colspan="6" style="color:#c62828">Ошибка: ${e.message}</td></tr>`;
   }
 }
 
@@ -816,11 +675,8 @@ async function saveProduct() {
       status: document.getElementById('pf-status').value
     };
     let product;
-    if (editProductId) {
-      product = await api('PUT', '/products/' + editProductId, body);
-    } else {
-      product = await api('POST', '/products', body);
-    }
+    if (editProductId) { product = await api('PUT', '/products/' + editProductId, body); }
+    else { product = await api('POST', '/products', body); }
     const productId = editProductId || product.data.id;
 
     const newPhotos = productPhotos.filter(p => p.type === 'new' && p.file);
@@ -835,58 +691,40 @@ async function saveProduct() {
     renderProducts();
     notify(editProductId ? 'Товар обновлён' : 'Товар добавлен');
     editProductId = null;
-  } catch (e) {
-    notify('Ошибка: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Сохранить';
-  }
+  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Сохранить'; }
 }
 
-function handleDrop(e) { e.preventDefault(); handleFiles(e.dataTransfer.files); }
 function handleFileInput(e) { handleFiles(e.target.files); }
 function handleFiles(files) {
   Array.from(files).forEach(file => {
     if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-      productPhotos.push({ type: 'new', url: ev.target.result, file });
-      renderUploadPreview();
-    };
+    reader.onload = ev => { productPhotos.push({ type: 'new', url: ev.target.result, file }); renderUploadPreview(); };
     reader.readAsDataURL(file);
   });
 }
 function renderUploadPreview() {
   document.getElementById('upload-preview').innerHTML = productPhotos.map((p, i) =>
-    `<div class="upi"><img src="${p.url}"><button class="rm" onclick="removePhoto(${i})">&times;</button></div>`
-  ).join('');
+    `<div class="upi"><img src="${p.url}"><button class="rm" onclick="removePhoto(${i})">&times;</button></div>`).join('');
 }
 function removePhoto(i) { productPhotos.splice(i, 1); renderUploadPreview(); }
-
 
 let editCatId = null;
 
 async function renderCategories() {
-  document.getElementById('c-tbody').innerHTML = '<tr><td colspan="5"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
+  document.getElementById('c-tbody').innerHTML = '<tr><td colspan="4"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
   try {
     const cats = await loadCategories(true);
     if (!cats.length) {
-      document.getElementById('c-tbody').innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-tags"></i><h3>Нет категорий</h3></div></td></tr>';
+      document.getElementById('c-tbody').innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fas fa-tags"></i><h3>Нет категорий</h3></div></td></tr>';
       return;
     }
     document.getElementById('c-tbody').innerHTML = cats.map((c, i) =>
-      `<tr>
-        <td>${i+1}</td>
-        <td><strong>${c.name}</strong></td>
-        <td><span class="badge bb">${c.flowers_count||0}</span></td>
-        <td><span class="badge bp">${c.products_count||0}</span></td>
-        <td>
-          <button class="abtn ae" onclick="editCategory(${c.id},'${c.name.replace(/'/g,"\\'")}')"><i class="fas fa-pen"></i></button>
-          <button class="abtn ad" onclick="confirmDelete('category',${c.id},'категорию «${c.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>`
+      `<tr><td>${i+1}</td><td><strong>${c.name}</strong></td><td><span class="badge bp">${c.products_count||0}</span></td><td><button class="abtn ae" onclick="editCategory(${c.id},'${c.name.replace(/'/g,"\\'")}')"><i class="fas fa-pen"></i></button><button class="abtn ad" onclick="confirmDelete('category',${c.id},'категорию «${c.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button></td></tr>`
     ).join('');
   } catch (e) {
-    document.getElementById('c-tbody').innerHTML = `<tr><td colspan="5" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+    document.getElementById('c-tbody').innerHTML = `<tr><td colspan="4" style="color:#c62828">Ошибка: ${e.message}</td></tr>`;
   }
 }
 
@@ -916,68 +754,6 @@ async function saveCategory() {
   } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
 }
 
-
-let editFlowerId = null;
-
-async function renderFlowers() {
-  const cat = document.getElementById('fl-cat-filter').value;
-  document.getElementById('fl-tbody').innerHTML = '<tr><td colspan="4"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
-  try {
-    let url = '/flowers';
-    if (cat) url += '?category_id=' + cat;
-    const r = await api('GET', url);
-    const flowers = r.data || [];
-    await fillCatFilter('fl-cat-filter', cat);
-    if (!flowers.length) {
-      document.getElementById('fl-tbody').innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="fas fa-seedling"></i><h3>Нет цветов</h3></div></td></tr>';
-      return;
-    }
-    document.getElementById('fl-tbody').innerHTML = flowers.map((f, i) =>
-      `<tr>
-        <td>${i+1}</td>
-        <td><strong>${f.name}</strong></td>
-        <td><span class="badge bp">${f.category_name||'—'}</span></td>
-        <td>
-          <button class="abtn ae" onclick="editFlower(${f.id},'${f.name.replace(/'/g,"\\'")}',${f.category_id})"><i class="fas fa-pen"></i></button>
-          <button class="abtn ad" onclick="confirmDelete('flower',${f.id},'цветок «${f.name.replace(/'/g,"\\'")}»')"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>`
-    ).join('');
-  } catch (e) {
-    document.getElementById('fl-tbody').innerHTML = `<tr><td colspan="4" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
-  }
-}
-
-async function openAddFlower() {
-  editFlowerId = null;
-  document.getElementById('m-flower-title').textContent = 'Добавить цветок';
-  document.getElementById('ff-name').value = '';
-  await fillCatSelect('ff-category');
-  openModal('m-flower');
-}
-async function editFlower(id, name, catId) {
-  editFlowerId = id;
-  document.getElementById('m-flower-title').textContent = 'Редактировать цветок';
-  document.getElementById('ff-name').value = name;
-  await fillCatSelect('ff-category', catId);
-  openModal('m-flower');
-}
-async function saveFlower() {
-  const name = document.getElementById('ff-name').value.trim();
-  const category_id = Number(document.getElementById('ff-category').value);
-  if (!name || !category_id) { notify('Заполните все поля', 'err'); return; }
-  try {
-    if (editFlowerId) { await api('PUT', '/flowers/' + editFlowerId, { name, category_id }); }
-    else { await api('POST', '/flowers', { name, category_id }); }
-    closeModal('m-flower');
-    renderFlowers();
-    renderCategories();
-    notify(editFlowerId ? 'Цветок обновлён' : 'Цветок добавлен');
-    editFlowerId = null;
-  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
-}
-
-
 let editOrderId = null;
 let orderItems = [];
 
@@ -987,7 +763,6 @@ async function renderOrders() {
   document.getElementById('o-tbody').innerHTML = '<tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
   try {
     const statuses = await loadStatuses();
-    // Fill status filter
     const sf = document.getElementById('o-status-filter');
     const curSt = st || sf.value;
     sf.innerHTML = '<option value="">Все статусы</option>' + statuses.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
@@ -1008,25 +783,10 @@ async function renderOrders() {
     document.getElementById('o-tbody').innerHTML = orders.map(o => {
       const status = statuses.find(s => s.id == o.orders_status_id) || { name: '—' };
       const sc = statusClass(o.orders_status_id);
-      return `<tr>
-        <td><strong>#${o.id}</strong></td>
-        <td><div style="display:flex;align-items:center;gap:8px">
-          <div class="ava" style="background:${avatarBg(o.firstname||'?')};color:#fff;width:28px;height:28px;font-size:10px">${(o.firstname||'?')[0].toUpperCase()}</div>
-          ${o.firstname||''} ${o.lastname||''}
-        </div></td>
-        <td style="max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.address}</td>
-        <td style="white-space:nowrap">${fd(o.datetime)}</td>
-        <td><strong>${fp(o.total||0)}</strong></td>
-        <td><span class="badge ${sc}">${status.name}</span></td>
-        <td>
-          <button class="abtn" onclick="viewOrder(${o.id})" title="Просмотр"><i class="fas fa-eye"></i></button>
-          <button class="abtn ae" onclick="editOrder(${o.id})" title="Редактировать"><i class="fas fa-pen"></i></button>
-          <button class="abtn ad" onclick="confirmDelete('order',${o.id},'заказ #${o.id}')"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>`;
+      return `<tr><td><strong>#${o.id}</strong></td><td>${o.firstname||''} ${o.lastname||''}<br><small style="color:var(--bark3)">${o.phone||''}</small></td><td style="max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.address}</td><td style="white-space:nowrap">${fd(o.datetime)}</td><td><strong>${fp(o.total||0)}</strong></td><td><span class="badge ${sc}">${status.name}</span></td><td><button class="abtn" onclick="viewOrder(${o.id})"><i class="fas fa-eye"></i></button><button class="abtn ae" onclick="editOrder(${o.id})"><i class="fas fa-pen"></i></button><button class="abtn ad" onclick="confirmDelete('order',${o.id},'заказ #${o.id}')"><i class="fas fa-trash"></i></button></td></tr>`;
     }).join('');
   } catch (e) {
-    document.getElementById('o-tbody').innerHTML = `<tr><td colspan="7" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
+    document.getElementById('o-tbody').innerHTML = `<tr><td colspan="7" style="color:#c62828">Ошибка: ${e.message}</td></tr>`;
   }
 }
 
@@ -1034,9 +794,8 @@ async function openAddOrder() {
   editOrderId = null; orderItems = [];
   document.getElementById('m-order-title').textContent = 'Новый заказ';
   document.getElementById('of-address').value = '';
-  const clr = await api('GET', '/clients?limit=500');
-  document.getElementById('of-client').innerHTML = '<option value="">— Выберите клиента —</option>' +
-    (clr.data||[]).map(c => `<option value="${c.id}">${c.firstname} ${c.lastname} (${c.phone})</option>`).join('');
+  document.getElementById('of-customer-name').value = '';
+  document.getElementById('of-customer-phone').value = '';
   const statuses = await loadStatuses();
   document.getElementById('of-status').innerHTML = statuses.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
   renderOrderItemsForm();
@@ -1051,13 +810,10 @@ async function editOrder(id) {
     orderItems = (o.items||[]).map(i => ({ products_id: i.products_id, price: i.price }));
     document.getElementById('m-order-title').textContent = 'Редактировать заказ #' + id;
     document.getElementById('of-address').value = o.address;
-    // Fill clients
-    const clr = await api('GET', '/clients?limit=500');
-    document.getElementById('of-client').innerHTML = (clr.data||[]).map(c =>
-      `<option value="${c.id}" ${c.id==o.users_id?'selected':''}>${c.firstname} ${c.lastname} (${c.phone})</option>`).join('');
+    document.getElementById('of-customer-name').value = (o.firstname||'') + ' ' + (o.lastname||'');
+    document.getElementById('of-customer-phone').value = o.phone || '';
     const statuses = await loadStatuses();
-    document.getElementById('of-status').innerHTML = statuses.map(s =>
-      `<option value="${s.id}" ${s.id==o.orders_status_id?'selected':''}>${s.name}</option>`).join('');
+    document.getElementById('of-status').innerHTML = statuses.map(s => `<option value="${s.id}" ${s.id==o.orders_status_id?'selected':''}>${s.name}</option>`).join('');
     renderOrderItemsForm();
     openModal('m-order');
   } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
@@ -1069,37 +825,25 @@ function removeOrderItem(i) { orderItems.splice(i, 1); renderOrderItemsForm(); }
 function renderOrderItemsForm() {
   const products = cache.products || [];
   document.getElementById('oi-list').innerHTML = orderItems.map((item, i) =>
-    `<div class="oi-row">
-      <select class="fs" onchange="updateOI(${i},'products_id',this.value)">
-        <option value="">— Товар —</option>
-        ${products.map(p => `<option value="${p.id}" ${String(item.products_id)==String(p.id)?'selected':''}>${p.name}</option>`).join('')}
-      </select>
-      <input class="fi" type="number" value="${item.price}" placeholder="Цена" onchange="updateOI(${i},'price',this.value)">
-      <button class="abtn ad" onclick="removeOrderItem(${i})"><i class="fas fa-times"></i></button>
-    </div>`).join('');
+    `<div class="oi-row"><select class="fs" onchange="updateOI(${i},'products_id',this.value)"><option value="">— Товар —</option>${products.map(p => `<option value="${p.id}" ${String(item.products_id)==String(p.id)?'selected':''}>${p.name}</option>`).join('')}</select><input class="fi" type="number" value="${item.price}" placeholder="Цена" onchange="updateOI(${i},'price',this.value)"><button class="abtn ad" onclick="removeOrderItem(${i})"><i class="fas fa-times"></i></button></div>`).join('');
   const total = orderItems.reduce((s, i) => s + Number(i.price), 0);
   document.getElementById('oi-total').textContent = fp(total);
 }
 
 function updateOI(i, field, val) {
   if (field === 'price') { orderItems[i].price = Number(val); }
-  else {
-    orderItems[i].products_id = Number(val);
-    if (val && !orderItems[i].price) {
-      const p = (cache.products||[]).find(x => x.id == val);
-      if (p) { orderItems[i].price = p.price; }
-    }
-  }
+  else { orderItems[i].products_id = Number(val); if (val && !orderItems[i].price) { const p = (cache.products||[]).find(x => x.id == val); if (p) { orderItems[i].price = p.price; } } }
   renderOrderItemsForm();
 }
 
 async function saveOrder() {
-  const users_id = Number(document.getElementById('of-client').value);
-  const orders_status_id = Number(document.getElementById('of-status').value);
   const address = document.getElementById('of-address').value.trim();
-  if (!users_id || !address) { notify('Укажите клиента и адрес', 'err'); return; }
+  const orders_status_id = Number(document.getElementById('of-status').value);
+  const customer_name = document.getElementById('of-customer-name').value.trim();
+  const customer_phone = document.getElementById('of-customer-phone').value.trim();
+  if (!address) { notify('Укажите адрес', 'err'); return; }
   try {
-    const body = { users_id, orders_status_id, address, items: orderItems.filter(i => i.products_id) };
+    const body = { address, orders_status_id, customer_name, customer_phone, items: orderItems.filter(i => i.products_id) };
     if (editOrderId) { await api('PUT', '/orders/' + editOrderId, body); }
     else { await api('POST', '/orders', body); }
     closeModal('m-order');
@@ -1126,108 +870,18 @@ async function viewOrder(id) {
         <div><div class="fl">Дата</div><div>${fd(o.datetime)}</div></div>
       </div>
       <div class="fl">Состав заказа</div>
-      <table class="data-table" style="margin-top:8px">
-        <thead><tr><th>Товар</th><th>Цена</th></tr></thead>
-        <tbody>${(o.items||[]).map(it => `<tr><td>${it.product_name||'—'}</td><td><strong>${fp(it.price)}</strong></td></tr>`).join('')}</tbody>
-        <tfoot><tr>
-          <td style="font-weight:700;padding:12px 16px;border-top:2px solid var(--border)">Итого</td>
-          <td style="font-weight:800;color:var(--rose);padding:12px 16px;border-top:2px solid var(--border)">${fp(o.total||0)}</td>
-        </tr></tfoot>
-      </table>`;
+      <table class="data-table" style="margin-top:8px"><thead><tr><th>Товар</th><th>Цена</th></tr></thead>
+      <tbody>${(o.items||[]).map(it => `<tr><td>${it.product_name||'—'}</td><td><strong>${fp(it.price)}</strong></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td style="font-weight:700;padding:12px 16px;border-top:2px solid var(--border)">Итого</td><td style="font-weight:800;color:var(--rose);padding:12px 16px;border-top:2px solid var(--border)">${fp(o.total||0)}</td></tr></tfoot></table>`;
     openModal('m-view-order');
   } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
 }
 
-let editClientId = null;
-
-async function renderClients() {
-  const q = document.getElementById('cl-search').value;
-  document.getElementById('cl-tbody').innerHTML = '<tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>';
-  try {
-    let url = '/clients?limit=200';
-    if (q) url += '&search=' + encodeURIComponent(q);
-    const r = await api('GET', url);
-    const clients = r.data || [];
-    document.getElementById('cl-count').textContent = '(' + (r.total || clients.length) + ')';
-    document.getElementById('cl-pagi').textContent = (r.total || clients.length) + ' клиентов';
-
-    if (!clients.length) {
-      document.getElementById('cl-tbody').innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><h3>Нет клиентов</h3></div></td></tr>';
-      return;
-    }
-    document.getElementById('cl-tbody').innerHTML = clients.map((c, i) =>
-      `<tr>
-        <td>${i+1}</td>
-        <td><div style="display:flex;align-items:center;gap:10px">
-          <div class="ava" style="background:${avatarBg(c.firstname||'?')};color:#fff">${initials(c)}</div>
-          <div><div style="font-weight:600">${c.lastname} ${c.firstname}</div>${c.middlename?`<div style="font-size:11px;color:var(--bark3)">${c.middlename}</div>`:''}</div>
-        </div></td>
-        <td>${c.phone}</td>
-        <td>${c.email||'—'}</td>
-        <td style="max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.address||'—'}</td>
-        <td><span class="badge bp">${c.orders_count||0}</span></td>
-        <td>
-          <button class="abtn ae" onclick="editClient(${c.id})"><i class="fas fa-pen"></i></button>
-          <button class="abtn ad" onclick="confirmDelete('client',${c.id},'клиента ${c.firstname} ${c.lastname}')"><i class="fas fa-trash"></i></button>
-        </td>
-      </tr>`
-    ).join('');
-  } catch (e) {
-    document.getElementById('cl-tbody').innerHTML = `<tr><td colspan="7" style="padding:20px;color:#c62828">Ошибка: ${e.message}</td></tr>`;
-  }
-}
-
-function openAddClient() {
-  editClientId = null;
-  document.getElementById('m-client-title').textContent = 'Добавить клиента';
-  ['clf-lastname','clf-firstname','clf-middlename','clf-phone','clf-email','clf-address'].forEach(id => document.getElementById(id).value = '');
-  openModal('m-client');
-}
-
-async function editClient(id) {
-  try {
-    const r = await api('GET', '/clients/' + id);
-    const c = r.data;
-    editClientId = id;
-    document.getElementById('m-client-title').textContent = 'Редактировать клиента';
-    document.getElementById('clf-lastname').value = c.lastname || '';
-    document.getElementById('clf-firstname').value = c.firstname || '';
-    document.getElementById('clf-middlename').value = c.middlename || '';
-    document.getElementById('clf-phone').value = c.phone || '';
-    document.getElementById('clf-email').value = c.email || '';
-    document.getElementById('clf-address').value = c.address || '';
-    openModal('m-client');
-  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
-}
-
-async function saveClient() {
-  const lastname = document.getElementById('clf-lastname').value.trim();
-  const firstname = document.getElementById('clf-firstname').value.trim();
-  const phone = document.getElementById('clf-phone').value.trim();
-  if (!lastname || !firstname || !phone) { notify('Заполните ФИО и телефон', 'err'); return; }
-  const body = {
-    lastname, firstname,
-    middlename: document.getElementById('clf-middlename').value.trim(),
-    phone,
-    email: document.getElementById('clf-email').value.trim(),
-    address: document.getElementById('clf-address').value.trim()
-  };
-  try {
-    if (editClientId) { await api('PUT', '/clients/' + editClientId, body); }
-    else { await api('POST', '/clients', body); }
-    closeModal('m-client');
-    renderClients();
-    notify(editClientId ? 'Клиент обновлён' : 'Клиент добавлен');
-    editClientId = null;
-  } catch (e) { notify('Ошибка: ' + e.message, 'err'); }
-}
-
-
-const deleteUrls = { product: '/products/', category: '/categories/', flower: '/flowers/', order: '/orders/', client: '/clients/' };
-const afterDelete = { product: renderProducts, category: renderCategories, flower: renderFlowers, order: renderOrders, client: renderClients };
+const deleteUrls = { product: '/products/', category: '/categories/', order: '/orders/' };
+const afterDelete = { product: renderProducts, category: renderCategories, order: renderOrders };
 
 function confirmDelete(type, id, label) {
-  document.getElementById('confirm-text').textContent = `Вы уверены, что хотите удалить ${label}? Это действие нельзя отменить.`;
+  document.getElementById('confirm-text').textContent = `Вы уверены, что хотите удалить ${label}?`;
   document.getElementById('confirm-btn').onclick = async () => {
     try {
       await api('DELETE', deleteUrls[type] + id);
