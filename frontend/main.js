@@ -334,6 +334,15 @@
     function renderProducts() {
       const filtered = filterAndSortProducts();
       document.getElementById('pageTitleText').textContent = searchQuery.trim() !== '' ? `ПОИСК: "${searchQuery}"` : activeCategory === 0 ? 'ВСЕ ЦВЕТЫ' : categories.find(c => c.id === activeCategory)?.name.toUpperCase() || 'КАТАЛОГ';
+      
+      // Кнопка "Назад ко всем цветам"
+      const backBtn = document.getElementById('backToAllBtn');
+      if (searchQuery.trim() !== '') {
+        if (backBtn) backBtn.style.display = 'inline-flex';
+      } else {
+        if (backBtn) backBtn.style.display = 'none';
+      }
+      
       if (filtered.length === 0) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:#8b7355;"><i class="fas fa-search" style="font-size:48px; opacity:0.3;"></i><p>Ничего не найдено</p></div>`;
         return;
@@ -454,6 +463,7 @@
           activeCategory = parseInt(tab.dataset.cat, 10);
           document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
+          searchQuery = '';
           renderProducts();
         });
       });
@@ -464,13 +474,36 @@
       document.getElementById('constructorIcon').addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
       document.getElementById('closeConstructorModal').addEventListener('click', () => { constructorModal.classList.remove('active'); });
       constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
+      
+      // Поиск
       document.getElementById('searchIcon').addEventListener('click', () => {
-        const query = prompt('Поиск по названию или описанию:');
-        if (query !== null) {
-          searchQuery = query.trim();
+        const overlay = document.getElementById('searchOverlay');
+        overlay.style.display = 'flex';
+        document.getElementById('searchOverlayInput').focus();
+      });
+      document.getElementById('closeSearchOverlay').addEventListener('click', () => {
+        document.getElementById('searchOverlay').style.display = 'none';
+      });
+      document.getElementById('searchOverlayInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('searchOverlayInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('searchOverlay').style.display = 'none';
+          searchQuery = '';
           renderProducts();
-          if (searchQuery) showToast(`🔍 Найдено: ${filterAndSortProducts().length} товаров`);
         }
+      });
+      
+      // Кнопка "Назад ко всем цветам"
+      document.getElementById('backToAllBtn').addEventListener('click', () => {
+        searchQuery = '';
+        activeCategory = 0;
+        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.cat-tab[data-cat="0"]').classList.add('active');
+        document.getElementById('searchOverlay').style.display = 'none';
+        renderProducts();
       });
     }
 
