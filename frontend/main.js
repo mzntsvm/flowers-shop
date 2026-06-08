@@ -338,10 +338,31 @@
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:#8b7355;"><i class="fas fa-search" style="font-size:48px; opacity:0.3;"></i><p>Ничего не найдено</p></div>`;
         return;
       }
-      grid.innerHTML = filtered.map(prod => `<div class="product-card"><div class="product-img"><img src="${prod.image}" alt="${prod.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-size:56px;\\'>${prod.imgIcon}</span>'"></div><div class="product-cat">${getCatName(prod.category_id)}</div><div class="product-title">${prod.name}</div><div class="product-description">${prod.description.substring(0, 60)}...</div><div class="product-price">${formatPrice(prod.price)} <small>₽</small></div><div class="product-actions"><button class="btn-add-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> В корзину</button></div></div>`).join('');
+      grid.innerHTML = filtered.map(prod => `<div class="product-card"><div class="product-img"><img src="${prod.image}" alt="${prod.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-size:56px;\\'>${prod.imgIcon}</span>'"></div><div class="product-cat">${getCatName(prod.category_id)}</div><div class="product-title">${prod.name}</div><div class="product-description">${prod.description.substring(0, 60)}...</div><div class="product-price">${formatPrice(prod.price)} <small>₽</small></div><div class="product-actions"><button class="btn-add-cart" data-id="${prod.id}"><i class="fas fa-cart-plus"></i> В корзину</button><button class="btn-detail" data-id="${prod.id}"><i class="fas fa-info"></i></button></div></div>`).join('');
       document.querySelectorAll('.btn-add-cart').forEach(btn => {
         btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); if (product) addToCart(product); });
       });
+      document.querySelectorAll('.btn-detail').forEach(btn => {
+        btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); showProductDetail(id); });
+      });
+    }
+
+    function showProductDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const modal = document.getElementById('productModal');
+      document.getElementById('modalProductTitle').textContent = product.name;
+      document.getElementById('productDetailContent').innerHTML = `
+        <div style="text-align:center; margin-bottom:20px;">
+          <img src="${product.image}" style="width:100%; max-height:300px; object-fit:cover; border-radius:12px; margin-bottom:16px;" onerror="this.style.display='none'">
+          <div style="font-size:28px; font-weight:700; color:#2d1b13;">${formatPrice(product.price)} ₽</div>
+          <div style="color:#8b7355; margin:12px 0;">${product.description || ''}</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-add-cart" onclick="window.addToCartFromModal(${product.id})" style="flex:1;"><i class="fas fa-cart-plus"></i> В корзину</button>
+          <button class="btn-detail" onclick="closeProductModal()">Закрыть</button>
+        </div>`;
+      modal.classList.add('active');
     }
 
     function getCatName(categoryId) { const cat = categories.find(c => c.id === categoryId); return cat ? cat.name : 'Другое'; }
@@ -443,6 +464,14 @@
       document.getElementById('constructorIcon').addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
       document.getElementById('closeConstructorModal').addEventListener('click', () => { constructorModal.classList.remove('active'); });
       constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
+      document.getElementById('searchIcon').addEventListener('click', () => {
+        const query = prompt('Поиск по названию или описанию:');
+        if (query !== null) {
+          searchQuery = query.trim();
+          renderProducts();
+          if (searchQuery) showToast(`🔍 Найдено: ${filterAndSortProducts().length} товаров`);
+        }
+      });
     }
 
     initUI();
