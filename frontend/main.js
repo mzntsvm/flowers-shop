@@ -161,7 +161,7 @@
                     return {
                         ...item,
                         price: Number(item.price),
-                        image: (item.photos && item.photos[0]) ? item.photos[0] : ((local ? local.image : null) || `images/${item.id}.jpeg`),
+                        image: (item.photos && item.photos[0]) ? item.photos[0].replace('http://', 'https://') : ((local ? local.image : null) || `images/${item.id}.jpeg`),
                         imgIcon: local ? local.imgIcon : '💐',
                         tags: local ? local.tags : [],
                         popularity: local ? local.popularity : 0,
@@ -454,58 +454,70 @@
     }
 
     function initUI() {
-      const categoryTabs = document.getElementById('categoryTabs');
-      let tabsHtml = `<div class="cat-tab ${0 === activeCategory ? 'active' : ''}" data-cat="0"><i class="fas fa-border-all"></i> Все цветы</div>`;
-      tabsHtml += categories.map(cat => `<div class="cat-tab" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`).join('');
-      categoryTabs.innerHTML = tabsHtml;
-      document.querySelectorAll('.cat-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          activeCategory = parseInt(tab.dataset.cat, 10);
-          document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          searchQuery = '';
-          renderProducts();
-        });
-      });
-      sortSelect.addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
-      document.getElementById('cartIcon').addEventListener('click', () => { renderCart(); cartModal.classList.add('active'); });
-      document.getElementById('closeCartModal').addEventListener('click', () => { cartModal.classList.remove('active'); });
-      cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
-      document.getElementById('constructorIcon').addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
-      document.getElementById('closeConstructorModal').addEventListener('click', () => { constructorModal.classList.remove('active'); });
-      constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
-      
-      // Поиск
-      document.getElementById('searchIcon').addEventListener('click', () => {
-        const overlay = document.getElementById('searchOverlay');
-        overlay.style.display = 'flex';
-        document.getElementById('searchOverlayInput').focus();
-      });
-      document.getElementById('closeSearchOverlay').addEventListener('click', () => {
-        document.getElementById('searchOverlay').style.display = 'none';
-      });
-      document.getElementById('searchOverlayInput').addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderProducts();
-      });
-      document.getElementById('searchOverlayInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          document.getElementById('searchOverlay').style.display = 'none';
-          searchQuery = '';
-          renderProducts();
-        }
-      });
-      
-      // Кнопка "Назад ко всем цветам"
-      document.getElementById('backToAllBtn').addEventListener('click', () => {
-        searchQuery = '';
-        activeCategory = 0;
+  const categoryTabs = document.getElementById('categoryTabs');
+  if (categoryTabs) {
+    let tabsHtml = `<div class="cat-tab ${0 === activeCategory ? 'active' : ''}" data-cat="0"><i class="fas fa-border-all"></i> Все цветы</div>`;
+    tabsHtml += categories.map(cat => `<div class="cat-tab" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`).join('');
+    categoryTabs.innerHTML = tabsHtml;
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = parseInt(tab.dataset.cat, 10);
         document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-        document.querySelector('.cat-tab[data-cat="0"]').classList.add('active');
-        document.getElementById('searchOverlay').style.display = 'none';
+        tab.classList.add('active');
+        searchQuery = '';
         renderProducts();
       });
-    }
+    });
+  }
+
+  if (sortSelect) sortSelect.addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
+
+  const cartIcon = document.getElementById('cartIcon');
+  const closeCartModal = document.getElementById('closeCartModal');
+  if (cartIcon) cartIcon.addEventListener('click', () => { renderCart(); cartModal.classList.add('active'); });
+  if (closeCartModal) closeCartModal.addEventListener('click', () => { cartModal.classList.remove('active'); });
+  if (cartModal) cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
+
+  const constructorIcon = document.getElementById('constructorIcon');
+  const closeConstructorModal = document.getElementById('closeConstructorModal');
+  if (constructorIcon) constructorIcon.addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
+  if (closeConstructorModal) closeConstructorModal.addEventListener('click', () => { constructorModal.classList.remove('active'); });
+  if (constructorModal) constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
+
+  const searchIcon = document.getElementById('searchIcon');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const closeSearchOverlay = document.getElementById('closeSearchOverlay');
+  const searchOverlayInput = document.getElementById('searchOverlayInput');
+
+  if (searchIcon && searchOverlay) {
+    searchIcon.addEventListener('click', () => {
+      searchOverlay.style.display = 'flex';
+      if (searchOverlayInput) searchOverlayInput.focus();
+    });
+  }
+  if (closeSearchOverlay) {
+    closeSearchOverlay.addEventListener('click', () => { searchOverlay.style.display = 'none'; });
+  }
+  if (searchOverlayInput) {
+    searchOverlayInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
+    searchOverlayInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { searchOverlay.style.display = 'none'; searchQuery = ''; renderProducts(); }
+    });
+  }
+
+  const backToAllBtn = document.getElementById('backToAllBtn');
+  if (backToAllBtn) {
+    backToAllBtn.addEventListener('click', () => {
+      searchQuery = '';
+      activeCategory = 0;
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      const allTab = document.querySelector('.cat-tab[data-cat="0"]');
+      if (allTab) allTab.classList.add('active');
+      if (searchOverlay) searchOverlay.style.display = 'none';
+      renderProducts();
+    });
+  }
+}
 
     initUI();
     renderProducts();
