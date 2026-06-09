@@ -73,23 +73,13 @@ router.get('/', async (req, res) => {
   }
 });
 
-
 router.get('/:id', async (req, res) => {
   try {
     const result = await db.query(
-      `SELECT
-         p.*,
-         c.name AS category_name,
-         COALESCE(
-           json_agg(DISTINCT jsonb_build_object('id', f.id, 'name', f.name))
-           FILTER (WHERE f.id IS NOT NULL), '[]'
-         ) AS flowers
+      `SELECT p.*, c.name AS category_name
        FROM products p
        LEFT JOIN category c ON c.id = p.category_id
-       LEFT JOIN product_flowers pf ON pf.products_id = p.id
-       LEFT JOIN flowers f ON f.id = pf.flowers_id
-       WHERE p.id = $1
-       GROUP BY p.id, c.name`,
+       WHERE p.id = $1`,
       [req.params.id]
     );
     if (!result.rows.length) {
@@ -101,80 +91,41 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-
 router.post('/', requireAdmin, async (req, res) => {
   try {
-    const { name, price, description, category_id, flower_ids } = req.body;
-
+    const { name, price, description, category_id } = req.body;
     if (!name || !price) {
       return res.status(400).json({ success: false, message: 'Название и цена обязательны' });
     }
-
     const result = await db.query(
-      `INSERT INTO products (name, price, description, category_id)
-       VALUES ($1, $2, $3, $4)
-       RETURNING *`,
+      `INSERT INTO products (name, price, description, category_id) VALUES ($1, $2, $3, $4) RETURNING *`,
       [name.trim(), parseFloat(price), description || '', category_id || null]
     );
-    const product = result.rows[0];
-
-
-    if (flower_ids && Array.isArray(flower_ids) && flower_ids.length > 0) {
-      for (const flower_id of flower_ids) {
-        await db.query(
-          'INSERT INTO product_flowers (products_id, flowers_id) VALUES ($1, $2)',
-          [product.id, flower_id]
-        );
-      }
-    }
-
-    res.status(201).json({ success: true, data: product });
+    res.status(201).json({ success: true, data: result.rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 });
 
-
 router.put('/:id', requireAdmin, async (req, res) => {
   try {
-    const { name, price, description, flower_ids } = req.body;
-
+    const { name, price, description, category_id } = req.body;
     if (!name || !price) {
       return res.status(400).json({ success: false, message: 'Название и цена обязательны' });
     }
-
     const result = await db.query(
-      `UPDATE products SET name = $1, price = $2, description = $3
-       WHERE id = $4 RETURNING *`,
-      [name.trim(), parseFloat(price), description || '', req.params.id]
+      `UPDATE products SET name=$1, price=$2, description=$3, category_id=$4 WHERE id=$5 RETURNING *`,
+      [name.trim(), parseFloat(price), description || '', category_id || null, req.params.id]
     );
-
-    if (!result.rows.length) {
-      return res.status(404).json({ success: false, message: 'Товар не найден' });
-    }
-
-    if (flower_ids !== undefined) {
-      await db.query('DELETE FROM product_flowers WHERE products_id = $1', [req.params.id]);
-      if (Array.isArray(flower_ids) && flower_ids.length > 0) {
-        for (const flower_id of flower_ids) {
-          await db.query(
-            'INSERT INTO product_flowers (products_id, flowers_id) VALUES ($1, $2)',
-            [req.params.id, flower_id]
-          );
-        }
-      }
-    }
-
+    if (!result.rows.length) return res.status(404).json({ success: false, message: 'Товар не найден' });
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 });
 
-
 router.delete('/:id', requireAdmin, async (req, res) => {
   try {
-    await db.query('DELETE FROM product_flowers WHERE products_id = $1', [req.params.id]);
     await db.query('DELETE FROM orders_products WHERE products_id = $1', [req.params.id]);
     await db.query('DELETE FROM products WHERE id = $1', [req.params.id]);
     res.json({ success: true, message: 'Товар удалён' });
@@ -183,39 +134,25 @@ router.delete('/:id', requireAdmin, async (req, res) => {
   }
 });
 
-
-router.post('/:id/photos', requireAdmin, upload.array('photos', 10), async (req, res) => {
+router.post('/:id/photos', requireAdmin, upload.single('photo'), async (req, res) => {
   try {
-    if (!req.files || req.files.length === 0) {
-      return res.status(400).json({ success: false, message: 'Файлы не загружены' });
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Файл не загружен' });
     }
-
-    const baseUrl = `${req.protocol}://${req.get('host')}`;
-    const urls = req.files.map(f => `${baseUrl}/uploads/${f.filename}`);
-
-
-   const current = await db.query('SELECT photos FROM products WHERE id = $1', [req.params.id]);
-const existingPhotos = current.rows[0]?.photos || [];
-const allPhotos = [...existingPhotos, ...urls];
-await db.query('UPDATE products SET photos = $1 WHERE id = $2', [allPhotos, req.params.id]);
-res.json({ success: true, urls: allPhotos, message: `Загружено ${urls.length} фото` });
+    const base64 = fs.readFileSync(req.file.path, { encoding: 'base64' });
+    const mime = req.file.mimetype;
+    const dataUrl = `data:${mime};base64,${base64}`;
+    fs.unlinkSync(req.file.path);
+    await db.query('UPDATE products SET photos = $1 WHERE id = $2', [[dataUrl], req.params.id]);
+    res.json({ success: true, urls: [dataUrl], message: 'Фото сохранено в базе' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 });
 
-
 router.delete('/:id/photos', requireAdmin, async (req, res) => {
   try {
-    const { url } = req.body;
-    if (!url) return res.status(400).json({ success: false, message: 'URL не указан' });
-
-    const filename = path.basename(url);
-    const filePath = path.join(process.env.UPLOADS_DIR || './uploads', filename);
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
-    }
-
+    await db.query('UPDATE products SET photos = NULL WHERE id = $1', [req.params.id]);
     res.json({ success: true, message: 'Фото удалено' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
