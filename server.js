@@ -25,6 +25,10 @@ app.use('/uploads', (req, res, next) => {
   next();
 });
 app.use('/uploads', express.static(path.resolve(uploadsDir)));
+app.use('/uploads', (req, res, next) => {
+  res.header('Cache-Control', 'public, max-age=86400');
+  next();
+});
 
 app.use('/', express.static(path.join(__dirname, '../frontend')));
 
