@@ -151,6 +151,9 @@
     let products = [...allProducts];
     let selectedComponents = { flowers: {}, greenery: {}, packaging: {} };
     
+    // Загрузка фото из localStorage (base64)
+    const savedPhotos = JSON.parse(localStorage.getItem('flowerPhotos') || '{}');
+
     (async function loadFromAPI() {
         try {
             const res = await fetch('https://flowers-shop-h9ns.onrender.com/api/products?limit=200');
@@ -158,10 +161,20 @@
             if (data.success && data.data.length > 0) {
                 products = data.data.map(item => {
                     const local = allProducts.find(p => p.id === item.id);
+                    // Пробуем фото из базы, потом из localStorage, потом локальное
+                    let img = null;
+                    if (item.photos && item.photos[0]) {
+                        img = item.photos[0].replace('http://', 'https://');
+                    } else if (savedPhotos[item.id]) {
+                        img = savedPhotos[item.id];
+                    } else if (local) {
+                        img = local.image;
+                    }
+                    if (!img) img = `images/${item.id}.jpeg`;
                     return {
                         ...item,
                         price: Number(item.price),
-                        image: (item.photos && item.photos[0]) ? item.photos[0].replace('http://', 'https://') : ((local ? local.image : null) || `images/${item.id}.jpeg`),
+                        image: img,
                         imgIcon: local ? local.imgIcon : '💐',
                         tags: local ? local.tags : [],
                         popularity: local ? local.popularity : 0,
@@ -335,7 +348,6 @@
       const filtered = filterAndSortProducts();
       document.getElementById('pageTitleText').textContent = searchQuery.trim() !== '' ? `ПОИСК: "${searchQuery}"` : activeCategory === 0 ? 'ВСЕ ЦВЕТЫ' : categories.find(c => c.id === activeCategory)?.name.toUpperCase() || 'КАТАЛОГ';
       
-      // Кнопка "Назад ко всем цветам"
       const backBtn = document.getElementById('backToAllBtn');
       if (searchQuery.trim() !== '') {
         if (backBtn) backBtn.style.display = 'inline-flex';
@@ -454,70 +466,70 @@
     }
 
     function initUI() {
-  const categoryTabs = document.getElementById('categoryTabs');
-  if (categoryTabs) {
-    let tabsHtml = `<div class="cat-tab ${0 === activeCategory ? 'active' : ''}" data-cat="0"><i class="fas fa-border-all"></i> Все цветы</div>`;
-    tabsHtml += categories.map(cat => `<div class="cat-tab" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`).join('');
-    categoryTabs.innerHTML = tabsHtml;
-    document.querySelectorAll('.cat-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        activeCategory = parseInt(tab.dataset.cat, 10);
-        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        searchQuery = '';
-        renderProducts();
-      });
-    });
-  }
+      const categoryTabs = document.getElementById('categoryTabs');
+      if (categoryTabs) {
+        let tabsHtml = `<div class="cat-tab ${0 === activeCategory ? 'active' : ''}" data-cat="0"><i class="fas fa-border-all"></i> Все цветы</div>`;
+        tabsHtml += categories.map(cat => `<div class="cat-tab" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</div>`).join('');
+        categoryTabs.innerHTML = tabsHtml;
+        document.querySelectorAll('.cat-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            activeCategory = parseInt(tab.dataset.cat, 10);
+            document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            searchQuery = '';
+            renderProducts();
+          });
+        });
+      }
 
-  if (sortSelect) sortSelect.addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
+      if (sortSelect) sortSelect.addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
 
-  const cartIcon = document.getElementById('cartIcon');
-  const closeCartModal = document.getElementById('closeCartModal');
-  if (cartIcon) cartIcon.addEventListener('click', () => { renderCart(); cartModal.classList.add('active'); });
-  if (closeCartModal) closeCartModal.addEventListener('click', () => { cartModal.classList.remove('active'); });
-  if (cartModal) cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
+      const cartIcon = document.getElementById('cartIcon');
+      const closeCartModal = document.getElementById('closeCartModal');
+      if (cartIcon) cartIcon.addEventListener('click', () => { renderCart(); cartModal.classList.add('active'); });
+      if (closeCartModal) closeCartModal.addEventListener('click', () => { cartModal.classList.remove('active'); });
+      if (cartModal) cartModal.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.classList.remove('active'); });
 
-  const constructorIcon = document.getElementById('constructorIcon');
-  const closeConstructorModal = document.getElementById('closeConstructorModal');
-  if (constructorIcon) constructorIcon.addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
-  if (closeConstructorModal) closeConstructorModal.addEventListener('click', () => { constructorModal.classList.remove('active'); });
-  if (constructorModal) constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
+      const constructorIcon = document.getElementById('constructorIcon');
+      const closeConstructorModal = document.getElementById('closeConstructorModal');
+      if (constructorIcon) constructorIcon.addEventListener('click', () => { renderConstructor(); constructorModal.classList.add('active'); });
+      if (closeConstructorModal) closeConstructorModal.addEventListener('click', () => { constructorModal.classList.remove('active'); });
+      if (constructorModal) constructorModal.addEventListener('click', (e) => { if (e.target === constructorModal) constructorModal.classList.remove('active'); });
 
-  const searchIcon = document.getElementById('searchIcon');
-  const searchOverlay = document.getElementById('searchOverlay');
-  const closeSearchOverlay = document.getElementById('closeSearchOverlay');
-  const searchOverlayInput = document.getElementById('searchOverlayInput');
+      const searchIcon = document.getElementById('searchIcon');
+      const searchOverlay = document.getElementById('searchOverlay');
+      const closeSearchOverlay = document.getElementById('closeSearchOverlay');
+      const searchOverlayInput = document.getElementById('searchOverlayInput');
 
-  if (searchIcon && searchOverlay) {
-    searchIcon.addEventListener('click', () => {
-      searchOverlay.style.display = 'flex';
-      if (searchOverlayInput) searchOverlayInput.focus();
-    });
-  }
-  if (closeSearchOverlay) {
-    closeSearchOverlay.addEventListener('click', () => { searchOverlay.style.display = 'none'; });
-  }
-  if (searchOverlayInput) {
-    searchOverlayInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
-    searchOverlayInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { searchOverlay.style.display = 'none'; searchQuery = ''; renderProducts(); }
-    });
-  }
+      if (searchIcon && searchOverlay) {
+        searchIcon.addEventListener('click', () => {
+          searchOverlay.style.display = 'flex';
+          if (searchOverlayInput) searchOverlayInput.focus();
+        });
+      }
+      if (closeSearchOverlay) {
+        closeSearchOverlay.addEventListener('click', () => { searchOverlay.style.display = 'none'; });
+      }
+      if (searchOverlayInput) {
+        searchOverlayInput.addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
+        searchOverlayInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { searchOverlay.style.display = 'none'; searchQuery = ''; renderProducts(); }
+        });
+      }
 
-  const backToAllBtn = document.getElementById('backToAllBtn');
-  if (backToAllBtn) {
-    backToAllBtn.addEventListener('click', () => {
-      searchQuery = '';
-      activeCategory = 0;
-      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-      const allTab = document.querySelector('.cat-tab[data-cat="0"]');
-      if (allTab) allTab.classList.add('active');
-      if (searchOverlay) searchOverlay.style.display = 'none';
-      renderProducts();
-    });
-  }
-}
+      const backToAllBtn = document.getElementById('backToAllBtn');
+      if (backToAllBtn) {
+        backToAllBtn.addEventListener('click', () => {
+          searchQuery = '';
+          activeCategory = 0;
+          document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+          const allTab = document.querySelector('.cat-tab[data-cat="0"]');
+          if (allTab) allTab.classList.add('active');
+          if (searchOverlay) searchOverlay.style.display = 'none';
+          renderProducts();
+        });
+      }
+    }
 
     initUI();
     renderProducts();
