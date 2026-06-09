@@ -161,7 +161,7 @@
                     return {
                         ...item,
                         price: Number(item.price),
-                        image: (local ? local.image : null) || `images/${item.id}.jpeg`,
+                        image: (item.photos && item.photos[0]) ? item.photos[0] : ((local ? local.image : null) || `images/${item.id}.jpeg`),
                         imgIcon: local ? local.imgIcon : '💐',
                         tags: local ? local.tags : [],
                         popularity: local ? local.popularity : 0,
