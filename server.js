@@ -7,7 +7,6 @@ const fs      = require('fs');
 
 const app = express();
 
-
 app.use(cors({
   origin: '*',
   credentials: true
@@ -16,9 +15,15 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-
 const uploadsDir = process.env.UPLOADS_DIR || './uploads';
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
+// Разрешить доступ к фото с любого домена
+app.use('/uploads', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Cross-Origin-Resource-Policy', 'cross-origin');
+  next();
+});
 app.use('/uploads', express.static(path.resolve(uploadsDir)));
 
 app.use('/', express.static(path.join(__dirname, '../frontend')));
@@ -30,7 +35,6 @@ app.get('/admin', (req, res) => {
 app.get('/admin/', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin.html'));
 });
-
 
 if (process.env.NODE_ENV !== 'production') {
   app.use((req, res, next) => {
@@ -44,14 +48,12 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-
 app.use('/api/auth',       require('./routes/auth'));
 app.use('/api/categories', require('./routes/categories'));
 app.use('/api/flowers',    require('./routes/flowers'));
 app.use('/api/products',   require('./routes/products'));
 app.use('/api/orders',     require('./routes/orders'));
 app.use('/api/clients',    require('./routes/clients'));
-
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -61,7 +63,6 @@ app.get('/api/health', (req, res) => {
     env: process.env.NODE_ENV
   });
 });
-
 
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/admin')) return next();
@@ -73,10 +74,8 @@ app.get('*', (req, res, next) => {
   }
 });
 
-
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err.message);
-
   if (err.code === 'LIMIT_FILE_SIZE') {
     return res.status(400).json({ success: false, message: 'Файл слишком большой (макс. 5 МБ)' });
   }
@@ -86,10 +85,8 @@ app.use((err, req, res, next) => {
   if (err.message && err.message.includes('Разрешены только изображения')) {
     return res.status(400).json({ success: false, message: err.message });
   }
-
   res.status(500).json({ success: false, message: 'Внутренняя ошибка сервера' });
 });
-
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
