@@ -13,7 +13,7 @@
 
 1.**Frontend**: *Javascript, HTML*
 
-2.**Backend**: *Python/Node.js*
+2.**Backend**: *Node.js*
 
 3.**БД**: *PostgreSQL*
 
