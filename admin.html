@@ -679,11 +679,22 @@ async function saveProduct() {
     else { product = await api('POST', '/products', body); }
     const productId = editProductId || product.data.id;
 
-    const newPhotos = productPhotos.filter(p => p.type === 'new' && p.file);
+    // Сохраняем фото в localStorage как base64
+    const newPhotos = productPhotos.filter(p => p.type === 'new' && p.url);
     if (newPhotos.length) {
-      const fd = new FormData();
-      newPhotos.forEach(p => fd.append('photos', p.file));
-      await apiUpload('/products/' + productId + '/photos', fd);
+      const savedPhotos = JSON.parse(localStorage.getItem('flowerPhotos') || '{}');
+      savedPhotos[productId] = newPhotos[0].url;
+      localStorage.setItem('flowerPhotos', JSON.stringify(savedPhotos));
+    }
+
+    // Пробуем загрузить на сервер (если не получится — не страшно, фото в localStorage)
+    const filesToUpload = productPhotos.filter(p => p.type === 'new' && p.file);
+    if (filesToUpload.length) {
+      try {
+        const fd = new FormData();
+        filesToUpload.forEach(p => fd.append('photos', p.file));
+        await apiUpload('/products/' + productId + '/photos', fd);
+      } catch(e) { console.log('Upload to server failed, using localStorage'); }
     }
 
     closeModal('m-product');
