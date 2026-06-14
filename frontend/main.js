@@ -231,7 +231,7 @@
         cart.push({ ...product, quantity: 1 });
         saveCart();
         updateCartButton(product.id);
-        showToast(`✅ "${product.name}" добавлен в корзину`);
+        showToast(`"${product.name}" добавлен в корзину`);
       }
     }
 
@@ -335,7 +335,7 @@
       try {
         const result = await api.createOrder(orderData);
         if (result.success) {
-          showToast(`✅ Заказ оформлен! Спасибо!`);
+          showToast(`Заказ оформлен! Спасибо!`);
           cart = []; saveCart();
           cartModal.classList.remove('active');
         }
