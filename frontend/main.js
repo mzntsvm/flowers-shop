@@ -292,6 +292,25 @@
       });
       html += `</div><div class="cart-summary"><div class="cart-total"><span>Итого:</span><span>${formatPrice(total)} ₽</span></div><div class="checkout-form"><h3>Оформление доставки</h3><div class="form-group"><label>Ваше имя</label><input type="text" id="customerName" placeholder="Иван"></div><div class="form-group"><label>Номер телефона</label><input type="tel" id="customerPhone" placeholder="+7 (___) ___-__-__"></div><div class="form-group"><label>Адрес доставки</label><input type="text" id="customerAddress" placeholder="Город, улица, дом"></div><button class="checkout-btn" onclick="window.submitOrder()">Оформить заказ</button></div></div>`;
       cartContent.innerHTML = html;
+        if (typeof $('#customerPhone').inputmask === 'function') {
+  $('#customerPhone').inputmask({
+    mask: '+7 (999) 999-99-99',
+    showMaskOnHover: false,
+    showMaskOnFocus: true,
+    clearIncomplete: false
+  });
+}
+        if (typeof $('#customerAddress').suggestions === 'function') {
+  $('#customerAddress').suggestions({
+    token: '2771cc3e7bb93f8b29ec8d8a332856fa939cc530',
+    type: 'ADDRESS',
+    count: 5,
+    locations: { city: 'Прохладный' },
+    onSelect: function(suggestion) {
+      $('#customerAddress').val(suggestion.value);
+    }
+  });
+}
     }
 
     window.updateCartQuantity = (id, delta) => updateQuantity(id, delta);
